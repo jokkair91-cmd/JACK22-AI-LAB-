@@ -4774,6 +4774,8 @@ html body #jx#jx #j22TpBtns button{height:34px!important;padding:0 12px!importan
 html body #jx#jx #j22TpBtns button.on{box-shadow:inset 0 0 0 1px #7AA2FF!important;color:#7AA2FF!important}
 html body #jx#jx .jx-tp .j158Btn{display:none!important}
 html body #jx#jx button.big{display:none!important}
+/* la barre d'outils n'existe plus qu'en fenêtre flottante */
+html body #jx#jx .px:not(.j141open)>.j112Bar{display:none!important}
 </style>
 <script id="j22Icones">
 /* JACK 22 v10.22 — ICÔNES JACK22 : les émojis et pictos écrits devant les libellés sont affichés comme icônes au trait fin
@@ -5457,10 +5459,10 @@ html body #jx#jx button.big{display:none!important}
     const ref = tp.querySelector('.jx-vw') || null; tp.insertBefore(w, ref);
     w.querySelector('.tp-k').addEventListener('click', () => { const k = document.querySelector('.j158Btn'); if (k) k.click(); });
     w.querySelector('.tp-o').addEventListener('click', () => {
-      // Outils flottants = la barre REC / entrée / édition / effets voix, en fenêtre (remplace le bouton ⛶)
-      const go = () => { const big = document.querySelector('#jx button.big'); if (big) big.click(); };
-      const pl = document.querySelector('#jx button.big');
-      if (!pl || !vis(pl)) { const c = [...document.querySelectorAll('#jx .jx-sp button')].find(b => /Composer/.test(b.textContent)); if (c) c.click(); setTimeout(go, 250); } else go(); });
+      // Outils flottants : la barre REC / Entrée / Édition / Effets voix, toujours en fenêtre déplaçable
+      const go = () => { const px = document.querySelector('#jx .px'); if (!px) return; px.classList.toggle('j141open'); };
+      const px = document.querySelector('#jx .px');
+      if (!px || !vis(px)) { const c = [...document.querySelectorAll('#jx .jx-sp button')].find(b => /Composer/.test(b.textContent)); if (c) c.click(); setTimeout(go, 250); } else go(); });
   }
   function tick() {
     const cx = document.querySelector('#jx .cx'), ma = document.querySelector('#jx .ma');
