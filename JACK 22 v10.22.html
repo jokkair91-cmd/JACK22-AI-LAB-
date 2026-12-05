@@ -4773,7 +4773,7 @@ html.j22pgMix body #jx#jx .cx-st>.cs>.fz input{height:calc(100% - 8px)!important
 html body #jx#jx #j22TpBtns button{height:34px!important;padding:0 12px!important;display:inline-flex!important;align-items:center;gap:7px;background:#181C22!important;color:#ECEEF1!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important;border-radius:9px!important;font-size:13px!important;font-weight:500!important}
 html body #jx#jx #j22TpBtns button.on{box-shadow:inset 0 0 0 1px #7AA2FF!important;color:#7AA2FF!important}
 html body #jx#jx .jx-tp .j158Btn{display:none!important}
-html body #jx#jx button.big{display:none!important}
+
 /* la barre d'outils n'existe plus qu'en fenêtre flottante */
 html body #jx#jx .px:not(.j141open)>.j112Bar{display:none!important}
 html body #jx#jx .ma>.ma-top{order:0}html body #jx#jx .ma>#j22Ms{order:1}html body #jx#jx .ma>.ma-ls{order:2}
@@ -4974,6 +4974,38 @@ html body #j158.on .kb{margin-top:2px!important}
 /* écran de portable (zoom 150 %) : on garde les mots Composer · Mixer · Masteriser et la date de version */
 @media (max-width:1300px){html body #jx#jx .jx-sp button span{display:inline!important}html body #jx#jx .jx-sp button{padding:0 9px!important;font-size:12.5px!important}html body #jx#jx .jx-hd .jx-mb button{padding:0 5px!important;font-size:12.5px!important}html body #jx#jx .jx-hd .jx-hr button{padding:0 8px!important}}
 @media (max-width:1300px){html body #jx#jx .jx-hd .jx-hr>button:is(#j22Clear,#j22Load){font-size:0!important;gap:0!important;padding:0 9px!important}}@media (max-width:1150px){html body #jx#jx .jx-hd .jx-hr>button{font-size:0!important;gap:0!important;padding:0 9px!important}html body #jx#jx .jx-hd .jx-hr>button svg{width:17px!important;height:17px!important}}
+/* barre d'outils de la Playlist : tout reste visible, elle passe à la ligne si la place manque */
+html body #jx#jx .px-tools{flex-wrap:wrap!important;overflow:visible!important;height:auto!important;min-height:42px;row-gap:6px!important;padding-top:5px!important;padding-bottom:5px!important}
+html body #jx#jx .px-tools>*{flex:0 0 auto}
+html body #jx#jx .px-tools .j141q{display:inline-flex!important;flex-wrap:wrap;gap:6px}
+/* bouton Agrandir / Réduire la planche : bien visible, avec son nom */
+html body #jx#jx .px-tools button.big{display:inline-flex!important;align-items:center;gap:6px;height:32px!important;padding:0 12px!important;border-radius:9px!important;background:#181C22!important;color:#ECEEF1!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important;font:500 13px "Inter J22",Inter,sans-serif!important}
+html body #jx#jx .px-tools button.big::after{content:"Agrandir la planche"}
+html body #jx#jx .px-tools button.big.on::after{content:"Afficher les panneaux"}
+html body #jx#jx .px-tools button.big.on{box-shadow:inset 0 0 0 1px #7AA2FF!important}
+/* barre de transport sur écran de portable : tout tient, rien ne sort de l'écran */
+@media (max-width:1700px){
+ html body #jx#jx .jx-tp{gap:5px!important;padding-left:8px!important;padding-right:8px!important}
+ html body #jx#jx .jx-tp .j142Ecoute{width:116px!important;max-width:116px!important;min-width:0!important;padding-left:8px!important;padding-right:22px!important}
+ html body #jx#jx .jx-tp .j142Btn{padding:0 9px!important}
+ html body #jx#jx #j22TpBtns{margin:0 2px!important;gap:4px!important}
+ html body #jx#jx #j22TpBtns button{padding:0 9px!important}
+ html body #jx#jx .jx-tp .jx-vol input{width:70px!important}
+ html body #jx#jx .jx-tp .lcd span{font-size:19px!important}
+ html body #jx#jx .jx-tp .jx-pat select{max-width:96px!important}
+ html body #jx#jx .jx-tp .jx-pat small,html body #jx#jx .jx-tp .jx-pat>span:not(:first-child){display:none!important}
+}
+@media (max-width:1280px){
+ html body #jx#jx .jx-tp .lcd small{display:none!important}
+ html body #jx#jx .jx-tp .jx-tr button{width:36px!important;min-width:36px!important}
+ html body #jx#jx .jx-tp .jx-tr button.play{width:44px!important}
+ html body #jx#jx .jx-tp .j142Btn{font-size:0!important;gap:0!important}
+}
+@media (max-width:1120px){
+ html body #jx#jx #j22TpBtns button{font-size:0!important;gap:0!important}
+ html body #jx#jx .jx-tp .jx-vol{display:none!important}
+}
+@media (max-height:760px){html body #j142>header{padding:12px 10px!important}html body #j142>header>b{padding-bottom:8px!important;font-size:15px!important}html body #j142>header nav button{height:30px!important;min-height:30px!important;font-size:12.5px!important}html body #j142>header nav button .j22i{width:22px;height:22px}html body #j142 nav button:nth-child(5),html body #j142 nav button:nth-child(9){margin-top:6px!important}}
 </style>
 <script id="j22Icones">
 /* JACK 22 v10.22 — ICÔNES JACK22 : les émojis et pictos écrits devant les libellés sont affichés comme icônes au trait fin
@@ -5698,14 +5730,14 @@ html body #j158.on .kb{margin-top:2px!important}
 /* Version visible + mise à jour automatique : on voit toujours quelle version tourne, et si une plus récente est en ligne,
    un bandeau propose de recharger (rien n'est perdu : la session est gardée). */
 (function () {
-  const BUILD = '05/12 20h03';
+  const BUILD = '05/12 20h11';
   window.JACK22_BUILD = BUILD;
   __j22Every(() => { const pj = document.querySelector('#jx .jx-logo .jx-word') || document.querySelector('#jx .jx-proj'); if (!pj || pj.querySelector('.j22bd')) return; const s = document.createElement('small'); s.className = 'j22bd'; s.textContent = 'mise à jour du ' + BUILD; s.title = 'Date de cette version de JACK 22'; pj.append(s); }, 1000);
   if (!/^https?:/.test(location.protocol)) return;
   let shown = false;
   async function check() { if (shown || document.hidden) return; try {
     const r = await fetch(location.pathname + '?maj=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const t = await r.text();
-    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '05/12 20h03') return;
+    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '05/12 20h11') return;
     shown = true; const b = document.createElement('div'); b.id = 'j22Maj';
     b.innerHTML = '<span>Nouvelle version de JACK 22 en ligne (' + m[1] + ').</span><button type="button">Recharger</button><button type="button" class="x" title="Plus tard">✕</button>';
     b.querySelector('button').onclick = () => { try { window.Jack22Vision8?.remember?.(); } catch (e) {} location.replace(location.pathname + '?v=' + encodeURIComponent(m[1])); };
