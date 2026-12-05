@@ -5879,14 +5879,14 @@ html body #jx#jx#jx .pr-top .j143d.on{height:32px!important;border-radius:9px!im
 /* Version visible + mise à jour automatique : on voit toujours quelle version tourne, et si une plus récente est en ligne,
    un bandeau propose de recharger (rien n'est perdu : la session est gardée). */
 (function () {
-  const BUILD = '05/12 23h48';
+  const BUILD = '05/12 23h59';
   window.JACK22_BUILD = BUILD;
   __j22Every(() => { const pj = document.querySelector('#jx .jx-logo .jx-word') || document.querySelector('#jx .jx-proj'); if (!pj || pj.querySelector('.j22bd')) return; const s = document.createElement('small'); s.className = 'j22bd'; s.textContent = 'mise à jour du ' + BUILD; s.title = 'Date de cette version de JACK 22'; pj.append(s); }, 1000);
   if (!/^https?:/.test(location.protocol)) return;
   let shown = false;
   async function check() { if (shown || document.hidden) return; try {
     const r = await fetch(location.pathname + '?maj=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const t = await r.text();
-    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '05/12 23h48') return;
+    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '05/12 23h59') return;
     shown = true; const b = document.createElement('div'); b.id = 'j22Maj';
     b.innerHTML = '<span>Nouvelle version de JACK 22 en ligne (' + m[1] + ').</span><button type="button">Recharger</button><button type="button" class="x" title="Plus tard">✕</button>';
     b.querySelector('button').onclick = () => { try { window.Jack22Vision8?.remember?.(); } catch (e) {} location.replace(location.pathname + '?v=' + encodeURIComponent(m[1])); };
@@ -5987,7 +5987,9 @@ html body #jx#jx#jx .pr-top .j143d.on{height:32px!important;border-radius:9px!im
   const T = () => window.JACK22_NOTE_TOOLS, E = () => window.JACK22_NOTE_EDITOR;
   const R = () => { try { return roll; } catch (e) { return null; } };
   let last = null, seen = new Set(), init = false;
-  const SEL = () => { let s = null; try { s = rollSel; } catch (e) {} const r = R(); if (s) return s; if (last && r && r.notes.includes(last)) return last; return null; };
+  const same = (r, s) => { if (!r || !s) return null; if (r.notes.includes(s)) return s; return r.notes.find(n => n.start === s.start && n.octave === s.octave && n.idx === s.idx) || null; };
+  let pinned = null;
+  const SEL = () => { let s = null; try { s = rollSel; } catch (e) {} const r = R(); const a = same(r, s); if (a) return (pinned = a); const b = same(r, last); if (b) return (pinned = b); const c = same(r, pinned); return c; };
   // la dernière note posée devient la note réglée dans le panneau
   __j22Every(() => { const r = R(); if (!r) return; const cur = new Set(r.notes); const added = r.notes.filter(n => !seen.has(n)); if (init && added.length >= 1 && added.length <= 4) last = added[added.length - 1]; init = true; seen = cur; }, 150);
   const pitch = n => (n.octave + 1) * 12 + n.idx;
@@ -6000,7 +6002,8 @@ html body #jx#jx#jx .pr-top .j143d.on{height:32px!important;border-radius:9px!im
       const q = t3 === 4 && t5 === 7 ? '' : t3 === 3 && t5 === 7 ? 'm' : t3 === 3 && t5 === 6 ? '°' : '+'; return { name: CN[(root + d) % 12] + q, semis: [0, t3, t5], root: (root + d) % 12 }; }); }
   function ids() { const r = R(); if (!r) return []; let m = []; try { m = window.JACK22_MULTI_NOTES.indices() || []; } catch (e) {} if (m.length) return m; const s = SEL(); const i = s ? r.notes.indexOf(s) : -1; return i >= 0 ? [i] : []; }
   function run(action, value, all) { const r = R(); if (!r) return; let ix = ids(); if (all || !ix.length) ix = r.notes.map((_, i) => i); if (!ix.length) return toast('Pose d’abord des notes dans le Piano Roll.');
-    const res = T().transform(r.notes, r.steps, ix, action, value); if (!res.ok) return toast(res.error); E().commit(res, action, ix); }
+    const one = ix.length === 1 ? r.notes[ix[0]] : null; const res = T().transform(r.notes, r.steps, ix, action, value); if (!res.ok) return toast(res.error); E().commit(res, action, ix);
+    if (one) { const r2 = R(); const k = res.selectionIndices && res.selectionIndices[0]; const n2 = r2 && (k != null ? r2.notes[k] : null); if (n2) { pinned = n2; last = n2; } } }
   function presetNow() { const s = SEL(); if (s && s.preset) return s.preset; const r = R(); if (r && r.notes[0] && r.notes[0].preset) return r.notes[0].preset;
     const sel = [...document.querySelectorAll('#jx .pr select')].find(x => [...x.options].some(o => o.value === 'lead')); return sel ? sel.value : 'lead'; }
   function addChord(c) { const r = R(); if (!r) return; const s = SEL(); const start = s ? s.start : 0, dur = s ? s.dur : Math.min(8, r.steps), vel = s ? (s.velocity ?? 100) : 100;
@@ -6027,12 +6030,12 @@ html body #jx#jx#jx .pr-top .j143d.on{height:32px!important;border-radius:9px!im
       + '<div class="pr-r"><span>Transposer</span><button data-tr="-12">−12</button><button data-tr="-1">−1</button><button data-tr="1">+1</button><button data-tr="12">+12</button></div>'; }
   function mount() { const w = document.querySelector('#jx .jx-ctr .jx-w[data-w=pianoroll]'); if (!w || !w.classList.contains('on')) return; let p = w.querySelector(':scope > #j22Pr');
     if (!p) { p = document.createElement('aside'); p.id = 'j22Pr'; w.append(p); sig = '';
-      p.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const s = SEL();
-        if (b.dataset.t) run('transpose', +b.dataset.t); else if (b.dataset.tr) run('transpose', +b.dataset.tr);
-        else if (b.dataset.d && s) { const r = R(); const nd = Math.max(1, Math.min(r.steps - s.start, s.dur + (+b.dataset.d))); run('set', { dur: nd }); }
+      p.addEventListener('pointerdown', e => { const b = e.target.closest('button'); if (!b || e.button !== 0) return; e.preventDefault(); const s = SEL();
+        if (b.dataset.t) { run('transpose', +b.dataset.t); toast(+b.dataset.t > 0 ? 'Note montée d’un demi-ton.' : 'Note descendue d’un demi-ton.'); } else if (b.dataset.tr) { run('transpose', +b.dataset.tr); toast('Transposé de ' + (+b.dataset.tr > 0 ? '+' : '') + b.dataset.tr + '.'); }
+        else if (b.dataset.d && s) { const r = R(); const nd = Math.max(1, Math.min(r.steps - s.start, s.dur + (+b.dataset.d))); run('set', { dur: nd }); toast('Durée : ' + fmtDur(nd) + '.'); }
         else if (b.dataset.c) addChord(chords()[+b.dataset.c]);
-        else if ('qa' in b.dataset) run('quantize', +p.querySelector('[data-q]').value);
-        else if ('h' in b.dataset) run('humanize', { timing: .08, velocity: 10, seed: Date.now() % 100000 });
+        else if ('qa' in b.dataset) { run('quantize', +p.querySelector('[data-q]').value); toast('Quantifié.'); }
+        else if ('h' in b.dataset) { run('humanize', { timing: .08, velocity: 10, seed: Date.now() % 100000 }); toast('Humanisé.'); }
         sig = ''; setTimeout(() => paint(p), 50); });
       p.addEventListener('change', e => { if (e.target.matches('[data-v]')) { run('set', { velocity: +e.target.value }); sig = ''; } });
       p.addEventListener('input', e => { if (e.target.matches('[data-v]')) e.target.nextElementSibling.textContent = e.target.value; }); }
