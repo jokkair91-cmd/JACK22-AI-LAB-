@@ -5156,6 +5156,40 @@ html body #jx#jx#jx .pr-top .j143w.on{background:#3DDC97!important;color:#0B0D10
 html body #jx#jx#jx .pr-top .j143w .j22i, html body #jx#jx#jx .pr-top .j143w .j22i0{display:none!important}
 html body #jx#jx#jx .pr-top .j143d.on{height:32px!important;border-radius:9px!important}
 .j22quiet{display:none!important;visibility:hidden!important}
+/* ===== Mixeur de la Playlist : une ligne par piste (toutes visibles dans le panneau étroit) ===== */
+html body #jx#jx#jx .jx-rt .mm{display:flex!important;flex-direction:column!important;gap:6px;height:100%;min-height:0}
+html body #jx#jx#jx .jx-rt .mm-sc{display:flex!important;flex-direction:column!important;gap:4px!important;overflow-y:auto!important;overflow-x:hidden!important;padding:4px 6px!important;flex:1 1 auto;min-height:0;width:auto!important}
+html body #jx#jx#jx .jx-rt .mm-s,html body #jx#jx#jx .jx-rt .mm-ms{width:auto!important;min-width:0!important;display:grid!important;grid-template-columns:minmax(0,1fr) 24px 50px 74px 6px;grid-template-areas:"n k t f m";align-items:center;gap:6px;padding:5px 8px 5px 12px!important;height:auto!important;border-radius:9px!important;background:#12151A!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)!important}
+html body #jx#jx#jx .jx-rt .mm-s::before,html body #jx#jx#jx .jx-rt .mm-ms::before{left:0!important;right:auto!important;top:6px!important;bottom:6px!important;width:3px!important;height:auto!important;border-radius:0 3px 3px 0!important}
+html body #jx#jx#jx .jx-rt .mm-s .n,html body #jx#jx#jx .jx-rt .mm-ms .n{grid-area:n;margin:0!important;font-size:10.5px!important}
+html body #jx#jx#jx .jx-rt .mm-s .e-k,html body #jx#jx#jx .jx-rt .mm-ms .e-k{grid-area:k;width:24px!important;height:24px!important;margin:0!important}
+html body #jx#jx#jx .jx-rt .mm-s .e-k svg,html body #jx#jx#jx .jx-rt .mm-ms .e-k svg{width:22px!important;height:22px!important}
+html body #jx#jx#jx .jx-rt .mm-s .e-k output,html body #jx#jx#jx .jx-rt .mm-s .e-k span{display:none!important}
+html body #jx#jx#jx .jx-rt .mm-s .tg,html body #jx#jx#jx .jx-rt .mm-ms .tg{grid-area:t;margin:0!important;gap:3px!important}
+html body #jx#jx#jx .jx-rt .mm-s .tg button,html body #jx#jx#jx .jx-rt .mm-ms .tg button{width:22px!important;height:20px!important;font-size:10px!important}
+html body #jx#jx#jx .jx-rt .mm-s .fd,html body #jx#jx#jx .jx-rt .mm-ms .fd{display:contents!important}
+html body #jx#jx#jx .jx-rt .mm-s .fd input[type=range],html body #jx#jx#jx .jx-rt .mm-ms .fd input[type=range]{grid-area:f;writing-mode:horizontal-tb!important;direction:ltr!important;width:74px!important;height:4px!important;margin:0!important}
+html body #jx#jx#jx .jx-rt .mm-s .fd input[type=range]::-webkit-slider-thumb,html body #jx#jx#jx .jx-rt .mm-ms .fd input[type=range]::-webkit-slider-thumb{width:10px;height:16px}
+html body #jx#jx#jx .jx-rt .mm-s .fd .mt,html body #jx#jx#jx .jx-rt .mm-ms .fd .mt{grid-area:m;width:5px!important;height:22px!important;position:relative}
+html body #jx#jx#jx .jx-rt .mm-s .fd .mt i,html body #jx#jx#jx .jx-rt .mm-ms .fd .mt i{position:absolute;left:0;right:0;bottom:0}
+html body #jx#jx#jx .jx-rt .mm-s .db,html body #jx#jx#jx .jx-rt .mm-ms .db{display:none!important}
+html body #jx#jx#jx .jx-rt .mm-ms{flex:0 0 auto;margin:0 6px 4px!important;background:#161A20!important}
+html body #jx#jx#jx .jx-rt .mm-ms::before{background:#ECEEF1!important}
+/* Mixer : l'échelle 0 / -6 / -12… ne se chevauche plus quand le fader est court */
+html.j22pgMix body #jx#jx .cs .fz.j22short .sc b:nth-child(2),html.j22pgMix body #jx#jx .cs .fz.j22short .sc b:nth-child(5){display:none}
+/* Mixer : liste d'effets un peu plus haute, pour voir 5 effets (Voix) */
+html.j22pgMix body #jx#jx .cs:not(.mst) .ins{height:min(172px,24vh)!important;max-height:min(172px,24vh)!important;gap:3px!important}
+html.j22pgMix body #jx#jx .cs .ins button{height:23px!important;min-height:23px!important}
+/* lignes sur 2 niveaux : le nom en haut, les réglages dessous */
+html body #jx#jx#jx .jx-rt .mm-s{grid-template-columns:24px 50px minmax(40px,1fr) 6px!important;grid-template-areas:"n n n n" "k t f m"!important;row-gap:4px!important}
+html body #jx#jx#jx .jx-rt .mm-s .n{display:flex!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #jx#jx#jx .jx-rt .mm-s .fd input[type=range]{width:100%!important}
+html body #jx#jx#jx .jx-rt .mm-ms{display:block!important;padding:0!important;background:transparent!important;box-shadow:none!important}
+html body #jx#jx#jx .jx-rt .mm-ms::before{display:none!important}
+html body #jx#jx#jx .jx-rt .mm-ms>.mm-s.mst{grid-template-columns:minmax(40px,1fr) 6px 40px!important;grid-template-areas:"n n n" "f m d"!important;background:#161A20!important}
+html body #jx#jx#jx .jx-rt .mm-ms>.mm-s.mst>div[style]{display:none!important}
+html body #jx#jx#jx .jx-rt .mm-ms>.mm-s.mst .tg{display:none!important}
+html body #jx#jx#jx .jx-rt .mm-ms>.mm-s.mst .db{display:block!important;grid-area:d;font-size:11px!important;height:auto!important;line-height:1!important;background:none!important;text-align:right}
 </style>
 <script id="j22Icones">
 /* JACK 22 v10.22 — ICÔNES JACK22 : les émojis et pictos écrits devant les libellés sont affichés comme icônes au trait fin
@@ -5880,14 +5914,14 @@ html body #jx#jx#jx .pr-top .j143d.on{height:32px!important;border-radius:9px!im
 /* Version visible + mise à jour automatique : on voit toujours quelle version tourne, et si une plus récente est en ligne,
    un bandeau propose de recharger (rien n'est perdu : la session est gardée). */
 (function () {
-  const BUILD = '06/12 00h02';
+  const BUILD = '06/12 00h22';
   window.JACK22_BUILD = BUILD;
   __j22Every(() => { const pj = document.querySelector('#jx .jx-logo .jx-word') || document.querySelector('#jx .jx-proj'); if (!pj || pj.querySelector('.j22bd')) return; const s = document.createElement('small'); s.className = 'j22bd'; s.textContent = 'mise à jour du ' + BUILD; s.title = 'Date de cette version de JACK 22'; pj.append(s); }, 1000);
   if (!/^https?:/.test(location.protocol)) return;
   let shown = false;
   async function check() { if (shown || document.hidden) return; try {
     const r = await fetch(location.pathname + '?maj=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const t = await r.text();
-    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '06/12 00h02') return;
+    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '06/12 00h22') return;
     shown = true; const b = document.createElement('div'); b.id = 'j22Maj';
     b.innerHTML = '<span>Nouvelle version de JACK 22 en ligne (' + m[1] + ').</span><button type="button">Recharger</button><button type="button" class="x" title="Plus tard">✕</button>';
     b.querySelector('button').onclick = () => { try { window.Jack22Vision8?.remember?.(); } catch (e) {} location.replace(location.pathname + '?v=' + encodeURIComponent(m[1])); };
@@ -6098,6 +6132,9 @@ html body #jx#jx#jx .pr-top .j143d.on{height:32px!important;border-radius:9px!im
   new MutationObserver(ms => { for (const m of ms) { let n = m.target; if (n.nodeType === 3) n = n.parentElement; for (let x = n, i = 0; x && i < 4; x = x.parentElement, i++) if (isToast(x)) { check(x); break; } m.addedNodes.forEach(a => { if (a.nodeType === 1) { check(a); a.querySelectorAll && a.querySelectorAll('[id*=oast],[class*=oast]').forEach(check); } }); } })
     .observe(document.body, { subtree: true, childList: true, characterData: true });
 })();
+
+/* Mixer : repère les faders courts pour alléger leur échelle */
+(function () { __j22Every(() => { document.querySelectorAll('#jx .cs .fz').forEach(f => f.classList.toggle('j22short', f.getBoundingClientRect().height < 170)); }, 500); })();
 </script>
 </body></html>
 <style id="jack22Workspace93Styles">
