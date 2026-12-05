@@ -5578,7 +5578,7 @@ html body #jx#jx#jx .jx-rt .mm-ms>.mm-s.mst .db{display:block!important;grid-are
   async function analyse(box) { if (M.busy) return; M.busy = true; paint(box); try { const r = await window.JACK22_MASTER8.renderMix(); const m = window.JACK22_MASTER8.measure(r.ch, r.sr); M.meas = { ...m, corr: corr(r.ch) }; M.spec = spectrum(r.ch, r.sr); if (!Number.isFinite(m.lufs)) toast('Le morceau est silencieux : rien à mesurer.'); } catch (e) { toast(e.message); } M.busy = false; paint(box); }
   async function auto(box) { if (M.busy) return; const MJ = window.JACK22_MASTERS114; M.busy = true; const msg = () => box.querySelector('.ms-msg'); try { const r = await MJ.auto(UI.cur || 'JACK Signature', M.target, s => { const e = msg(); if (e) e.textContent = s; }); UI.cur = UI.cur || 'JACK Signature'; M.meas = { lufs: r.lufs, dbtp: r.dbtp, corr: M.meas ? M.meas.corr : NaN }; M.busy = false; paint(box); const e = msg(); if (e) e.textContent = r.reached ? 'Cible atteinte : ' + r.lufs.toFixed(1).replace('.', ',') + ' LUFS.' : 'Cible non atteinte (' + r.lufs.toFixed(1).replace('.', ',') + ' LUFS).'; } catch (e) { M.busy = false; toast(e.message); paint(box); } }
   function mount() {
-    const top = document.querySelector('#jx .ma-top'); if (!top) return; let box = document.getElementById('j22Ms');
+    const ma = [...document.querySelectorAll('#jx .ma')].find(e => e.getClientRects().length) || document.querySelector('#jx .ma'); const top = ma && ma.querySelector('.ma-top'); if (!top) return; let box = document.getElementById('j22Ms');
     if (!box || box.parentElement !== top.parentElement) { box?.remove(); box = document.createElement('div'); box.id = 'j22Ms'; top.after(box); paint(box);
       box.onclick = e => { const b = e.target.closest('button'); if (!b) return; const MJ = window.JACK22_MASTERS114;
         if (b.dataset.f) { UI.fam = b.dataset.f; paint(box); return; }
@@ -5832,17 +5832,19 @@ html body #jx#jx#jx .jx-rt .mm-ms>.mm-s.mst .db{display:block!important;grid-are
   try { tab = localStorage.getItem('jack22.mixer.tab') || 'console'; } catch (e) {}
   function setTab(t) { tab = t; try { localStorage.setItem('jack22.mixer.tab', t); } catch (e) {}
     H.classList.toggle('j22mxBus', t === 'bus'); H.classList.toggle('j22mxAn', t === 'an');
-    if (t === 'an') { const a = [...document.querySelectorAll('#jx .cx-top button')].find(b => /Analyseurs/.test(b.textContent)); if (a && !a.classList.contains('on')) a.click(); }
+    if (t === 'an') { const a = [...(curCx() || document).querySelectorAll('.cx-top button')].find(b => /Analyseurs/.test(b.textContent)); if (a && !a.classList.contains('on')) a.click(); }
     paintBar(); }
-  function scenes() { const s = [...document.querySelectorAll('#jx .cx-top span')].find(x => /SCÈNES/.test(x.textContent)); return s ? [...s.querySelectorAll('button')] : []; }
+  function curCx() { return [...document.querySelectorAll('#jx .cx')].find(vis) || document.querySelector('#jx .cx'); }
+  function scenes() { const s = [...(curCx() || document).querySelectorAll('.cx-top span')].find(x => /SCÈNES/.test(x.textContent)); return s ? [...s.querySelectorAll('button')] : []; }
   function paintBar() { const bar = document.getElementById('j22MxBar'); if (!bar) return;
     for (const b of bar.querySelectorAll('[data-t]')) b.classList.toggle('on', b.dataset.t === tab);
     const sc = scenes(); bar.querySelectorAll('[data-sc]').forEach((b, i) => b.classList.toggle('on', !!(sc[i] && sc[i].classList.contains('on'))));
-    const vc = [...document.querySelectorAll('#jx .cx-top button')].find(b => /Vue compacte/.test(b.textContent));
+    const vc = [...(curCx() || document).querySelectorAll('.cx-top button')].find(b => /Vue compacte/.test(b.textContent));
     const v = bar.querySelector('.mx-vc'); if (v && vc) v.classList.toggle('on', vc.classList.contains('on'));
     const t = bar.querySelector('.mx-tl'); if (t) t.classList.toggle('on', H.classList.contains('j22mxTools')); }
   function mountMix() {
-    const cx = document.querySelector('#jx .cx'); if (!cx || document.getElementById('j22MxBar')) return;
+    const cx = [...document.querySelectorAll('#jx .cx')].find(vis) || document.querySelector('#jx .cx'); if (!cx) return;
+    const old = document.getElementById('j22MxBar'); if (old) { if (old.parentElement !== cx) cx.insertBefore(old, cx.firstChild); return; }
     const bar = document.createElement('div'); bar.id = 'j22MxBar';
     const sc = scenes();
     bar.innerHTML = '<button type="button" data-t="console">' + ic('console') + '<span>Console</span></button><button type="button" data-t="bus">' + ic('bus') + '<span>Effets et bus</span></button><button type="button" data-t="an">' + ic('an') + '<span>Analyse</span></button>'
@@ -5852,7 +5854,7 @@ html body #jx#jx#jx .jx-rt .mm-ms>.mm-s.mst .db{display:block!important;grid-are
     bar.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.t) setTab(b.dataset.t === tab && b.dataset.t !== 'console' ? 'console' : b.dataset.t);
       else if (b.dataset.sc) { const o = scenes()[+b.dataset.sc]; if (o) o.click(); }
-      else if (b.classList.contains('mx-vc')) { const o = [...document.querySelectorAll('#jx .cx-top button')].find(x => /Vue compacte/.test(x.textContent)); if (o) o.click(); }
+      else if (b.classList.contains('mx-vc')) { const o = [...(curCx() || document).querySelectorAll('.cx-top button')].find(x => /Vue compacte/.test(x.textContent)); if (o) o.click(); }
       else if (b.classList.contains('mx-tl')) H.classList.toggle('j22mxTools');
       setTimeout(paintBar, 60); });
     // clic sur le bouton FX d'une tranche : ouvre le panneau d'effets
@@ -5879,7 +5881,7 @@ html body #jx#jx#jx .jx-rt .mm-ms>.mm-s.mst .db{display:block!important;grid-are
       if (!px || !vis(px)) { const c = [...document.querySelectorAll('#jx .jx-sp button')].find(b => /Composer/.test(b.textContent)); if (c) c.click(); setTimeout(go, 250); } else go(); });
   }
   function tick() {
-    const cx = document.querySelector('#jx .cx'), ma = document.querySelector('#jx .ma');
+    const cx = [...document.querySelectorAll('#jx .cx')].find(vis) || null, ma = [...document.querySelectorAll('#jx .ma')].find(vis) || null;
     H.classList.toggle('j22pgMix', vis(cx)); H.classList.toggle('j22pgMs', vis(ma));
     mountTp(); if (cx) { mountMix(); paintBar(); } if (ma) mountMs();
     const k = document.querySelector('#j22TpBtns .tp-k'), j = document.getElementById('j158'); if (k) k.classList.toggle('on', vis(j));
@@ -5914,14 +5916,14 @@ html body #jx#jx#jx .jx-rt .mm-ms>.mm-s.mst .db{display:block!important;grid-are
 /* Version visible + mise à jour automatique : on voit toujours quelle version tourne, et si une plus récente est en ligne,
    un bandeau propose de recharger (rien n'est perdu : la session est gardée). */
 (function () {
-  const BUILD = '06/12 00h22';
+  const BUILD = '06/12 00h30';
   window.JACK22_BUILD = BUILD;
   __j22Every(() => { const pj = document.querySelector('#jx .jx-logo .jx-word') || document.querySelector('#jx .jx-proj'); if (!pj || pj.querySelector('.j22bd')) return; const s = document.createElement('small'); s.className = 'j22bd'; s.textContent = 'mise à jour du ' + BUILD; s.title = 'Date de cette version de JACK 22'; pj.append(s); }, 1000);
   if (!/^https?:/.test(location.protocol)) return;
   let shown = false;
   async function check() { if (shown || document.hidden) return; try {
     const r = await fetch(location.pathname + '?maj=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const t = await r.text();
-    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '06/12 00h22') return;
+    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '06/12 00h30') return;
     shown = true; const b = document.createElement('div'); b.id = 'j22Maj';
     b.innerHTML = '<span>Nouvelle version de JACK 22 en ligne (' + m[1] + ').</span><button type="button">Recharger</button><button type="button" class="x" title="Plus tard">✕</button>';
     b.querySelector('button').onclick = () => { try { window.Jack22Vision8?.remember?.(); } catch (e) {} location.replace(location.pathname + '?v=' + encodeURIComponent(m[1])); };
