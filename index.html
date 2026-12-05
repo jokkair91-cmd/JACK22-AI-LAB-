@@ -5121,6 +5121,34 @@ html body #jx#jx#jx .j22smp{grid-column:1/-1}
 html{zoom:.9}
 /* les fenêtres qu'on déplace gardent l'échelle 1 (pour que la souris et la fenêtre bougent ensemble) */
 html body #j158, html body .j22rz, html body #jx#jx .px.j141open>.j112Bar{zoom:1.1111}
+/* Synthé : le volume rangé dans la barre du haut, bien lisible */
+html body #jx#jx#jx .sy .sy-top{align-items:center!important;flex-wrap:wrap!important;row-gap:6px!important}
+html body #jx#jx#jx .sy .sy-top .vol{margin-left:auto!important;display:flex!important;align-items:center;height:34px;padding:0 10px 0 6px;border-radius:9px;background:#12151A;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sy) 45%,transparent)}
+html body #jx#jx#jx .sy .sy-top .vol .e-k{display:flex!important;flex-direction:row!important;align-items:center;gap:7px;width:auto!important;height:auto!important;margin:0!important}
+html body #jx#jx#jx .sy .sy-top .vol .e-k svg{width:26px!important;height:26px!important;order:0}
+html body #jx#jx#jx .sy .sy-top .vol .e-k span{order:1;font-size:11px!important;color:#A2A9B4!important;text-transform:uppercase;letter-spacing:.06em;position:static!important}
+html body #jx#jx#jx .sy .sy-top .vol .e-k output{order:2;font-size:13px!important;font-weight:700!important;color:#fff!important;position:static!important;min-width:36px}
+/* ===== Piano Roll : panneau de droite ===== */
+html body #jx#jx .jx-ctr .jx-w[data-w=pianoroll].on{display:flex!important;flex-direction:row!important}
+html body #jx#jx .jx-ctr .jx-w[data-w=pianoroll].on>.pr{flex:1 1 auto;min-width:0}
+#j22Pr{flex:0 0 236px;border-left:1px solid rgba(255,255,255,.07);padding:14px 12px;overflow-y:auto;background:#0E1115}
+#j22Pr h5{margin:4px 0 8px;font:600 10.5px "Inter J22",Inter,sans-serif;letter-spacing:.09em;color:#A78BFA;display:flex;justify-content:space-between;align-items:baseline}
+#j22Pr h5:not(:first-child){margin-top:18px}
+#j22Pr h5 small{color:#6B7280;letter-spacing:0;font-weight:500;text-transform:none;font-size:11px}
+#j22Pr .pr-r{display:flex;align-items:center;gap:6px;background:#151920;border-radius:9px;padding:6px 8px 6px 10px;margin-bottom:6px;min-height:36px}
+#j22Pr .pr-r span{flex:1;color:#A2A9B4;font-size:12.5px}
+#j22Pr .pr-r b{color:#fff;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;min-width:30px;text-align:right}
+html body #jx#jx #j22Pr button{height:26px!important;min-width:26px;padding:0 7px!important;border-radius:7px!important;background:#1F242C!important;color:#ECEEF1!important;font-size:12px!important;box-shadow:none!important}
+html body #jx#jx #j22Pr button:hover{background:#2A3039!important}
+#j22Pr input[type=range]{width:80px;accent-color:#A78BFA}
+html body #jx#jx #j22Pr select{height:26px;border-radius:7px;background:#1F242C;color:#fff;border:0;padding:0 6px;font-size:12px}
+#j22Pr .pr-ch{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+html body #jx#jx #j22Pr .pr-ch button{height:34px!important;font-weight:700!important;font-size:12.5px!important;background:#151920!important}
+html body #jx#jx #j22Pr .pr-ch button:hover{background:rgba(167,139,250,.25)!important;color:#fff!important}
+html body #jx#jx #j22Pr .pr-ch button:first-child{background:rgba(122,162,255,.2)!important;color:#9DBBFF!important}
+#j22Pr .pr-n{color:#6B7280;font-size:12px;line-height:1.45;margin:0 0 4px}
+html body #j158 .kb i{cursor:pointer;user-select:none}
+html body #j158 .kb i:active{filter:brightness(1.4)}
 </style>
 <script id="j22Icones">
 /* JACK 22 v10.22 — ICÔNES JACK22 : les émojis et pictos écrits devant les libellés sont affichés comme icônes au trait fin
@@ -5845,14 +5873,14 @@ html body #j158, html body .j22rz, html body #jx#jx .px.j141open>.j112Bar{zoom:1
 /* Version visible + mise à jour automatique : on voit toujours quelle version tourne, et si une plus récente est en ligne,
    un bandeau propose de recharger (rien n'est perdu : la session est gardée). */
 (function () {
-  const BUILD = '05/12 20h45';
+  const BUILD = '05/12 20h59';
   window.JACK22_BUILD = BUILD;
   __j22Every(() => { const pj = document.querySelector('#jx .jx-logo .jx-word') || document.querySelector('#jx .jx-proj'); if (!pj || pj.querySelector('.j22bd')) return; const s = document.createElement('small'); s.className = 'j22bd'; s.textContent = 'mise à jour du ' + BUILD; s.title = 'Date de cette version de JACK 22'; pj.append(s); }, 1000);
   if (!/^https?:/.test(location.protocol)) return;
   let shown = false;
   async function check() { if (shown || document.hidden) return; try {
     const r = await fetch(location.pathname + '?maj=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const t = await r.text();
-    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '05/12 20h45') return;
+    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '05/12 20h59') return;
     shown = true; const b = document.createElement('div'); b.id = 'j22Maj';
     b.innerHTML = '<span>Nouvelle version de JACK 22 en ligne (' + m[1] + ').</span><button type="button">Recharger</button><button type="button" class="x" title="Plus tard">✕</button>';
     b.querySelector('button').onclick = () => { try { window.Jack22Vision8?.remember?.(); } catch (e) {} location.replace(location.pathname + '?v=' + encodeURIComponent(m[1])); };
@@ -5945,6 +5973,79 @@ html body #j158, html body .j22rz, html body #jx#jx .px.j141open>.j112Bar{zoom:1
       b.append(box); return true; };
     S.panel.__smp = true; };
   boot();
+})();
+
+/* Piano Roll : panneau de droite comme la maquette — note sélectionnée, accords de la gamme, outils */
+(function () {
+  const NM = ['Do', 'Do#', 'Ré', 'Ré#', 'Mi', 'Fa', 'Fa#', 'Sol', 'Sol#', 'La', 'La#', 'Si'], CN = ['C', 'C#', 'D', 'E♭', 'E', 'F', 'F#', 'G', 'A♭', 'A', 'B♭', 'B'];
+  const T = () => window.JACK22_NOTE_TOOLS, E = () => window.JACK22_NOTE_EDITOR;
+  const R = () => { try { return roll; } catch (e) { return null; } };
+  let last = null, seen = new Set(), init = false;
+  const SEL = () => { let s = null; try { s = rollSel; } catch (e) {} const r = R(); if (s) return s; if (last && r && r.notes.includes(last)) return last; return null; };
+  // la dernière note posée devient la note réglée dans le panneau
+  __j22Every(() => { const r = R(); if (!r) return; const cur = new Set(r.notes); const added = r.notes.filter(n => !seen.has(n)); if (init && added.length >= 1 && added.length <= 4) last = added[added.length - 1]; init = true; seen = cur; }, 150);
+  const pitch = n => (n.octave + 1) * 12 + n.idx;
+  const toast = t => { try { window.JACK22_BAR112.toast(t, 2500); } catch (e) {} };
+  function key() { let k = null; try { k = window.JACK22_COMPOSER136.key; } catch (e) {} const st = (() => { try { return window.JACK22_ROLL8.settings; } catch (e) { return {}; } })();
+    const root = st && st.scale ? (st.root || 0) : (k ? k.root || 0 : 0); const minor = st && st.scale ? /minor|harm|melod|dorian|phryg|locr/.test(st.scale) : !(k && /maj/.test(k.scale || ''));
+    return { root, minor }; }
+  function chords() { const { root, minor } = key(); const sc = minor ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11];
+    return sc.map((d, i) => { const a = sc[i], b = sc[(i + 2) % 7] + (i + 2 >= 7 ? 12 : 0), c = sc[(i + 4) % 7] + (i + 4 >= 7 ? 12 : 0); const t3 = b - a, t5 = c - a;
+      const q = t3 === 4 && t5 === 7 ? '' : t3 === 3 && t5 === 7 ? 'm' : t3 === 3 && t5 === 6 ? '°' : '+'; return { name: CN[(root + d) % 12] + q, semis: [0, t3, t5], root: (root + d) % 12 }; }); }
+  function ids() { const r = R(); if (!r) return []; let m = []; try { m = window.JACK22_MULTI_NOTES.indices() || []; } catch (e) {} if (m.length) return m; const s = SEL(); const i = s ? r.notes.indexOf(s) : -1; return i >= 0 ? [i] : []; }
+  function run(action, value, all) { const r = R(); if (!r) return; let ix = ids(); if (all || !ix.length) ix = r.notes.map((_, i) => i); if (!ix.length) return toast('Pose d’abord des notes dans le Piano Roll.');
+    const res = T().transform(r.notes, r.steps, ix, action, value); if (!res.ok) return toast(res.error); E().commit(res, action, ix); }
+  function presetNow() { const s = SEL(); if (s && s.preset) return s.preset; const r = R(); if (r && r.notes[0] && r.notes[0].preset) return r.notes[0].preset;
+    const sel = [...document.querySelectorAll('#jx .pr select')].find(x => [...x.options].some(o => o.value === 'lead')); return sel ? sel.value : 'lead'; }
+  function addChord(c) { const r = R(); if (!r) return; const s = SEL(); const start = s ? s.start : 0, dur = s ? s.dur : Math.min(8, r.steps), vel = s ? (s.velocity ?? 100) : 100;
+    let base = s ? pitch(s) : 60; base = base - ((base - c.root) % 12 + 12) % 12; if (base < 36) base += 12;
+    const have = new Set(r.notes.map(n => n.start + ':' + pitch(n))); const add = [];
+    for (const iv of c.semis) { const m = base + iv; if (have.has(start + ':' + m)) continue; add.push({ ...(s || {}), start, dur, velocity: vel, preset: presetNow(), octave: Math.floor(m / 12) - 1, idx: m % 12 }); }
+    add.forEach(n => delete n.off); if (!add.length) return toast('Cet accord est déjà là.');
+    const next = r.notes.map(n => ({ ...n })).concat(add); const chk = T().validate(next, r.steps); if (!chk.ok) return toast(chk.error);
+    E().commit({ ok: true, notes: next, changed: true, selectionIndices: add.map((_, i) => r.notes.length + i) }, 'paste', []); toast('Accord ' + c.name + ' ajouté.'); }
+  const fmtPos = st => { const bar = Math.floor(st / 16) + 1, beat = Math.floor((st % 16) / 4) + 1, s16 = st % 4 + 1; return bar + '.' + beat + '.' + s16; };
+  const fmtDur = d => ({ 1: '1/16', 2: '1/8', 3: '1/8 + 1/16', 4: '1/4', 6: '1/4 + 1/8', 8: '1/2', 12: '3/4', 16: '1 mesure', 32: '2 mesures' })[d] || (d + ' pas');
+  let sig = '';
+  function paint(p) { const s = SEL(), r = R(), { root, minor } = key(), cs = chords();
+    const ns = sig; sig = JSON.stringify([s && [s.start, s.dur, s.velocity, s.octave, s.idx], root, minor, r && r.notes.length]); if (ns === sig && p.innerHTML) return;
+    p.innerHTML = '<h5>NOTE SÉLECTIONNÉE</h5>' + (s ? '<div class="pr-r"><span>Note</span><button data-t="-1">−</button><b>' + NM[s.idx] + s.octave + '</b><button data-t="1">+</button></div>'
+      + '<div class="pr-r"><span>Début</span><b>' + fmtPos(s.start) + '</b></div>'
+      + '<div class="pr-r"><span>Durée</span><button data-d="-1">−</button><b>' + fmtDur(s.dur) + '</b><button data-d="1">+</button></div>'
+      + '<div class="pr-r"><span>Vélocité</span><input type="range" min="1" max="127" value="' + (s.velocity ?? 100) + '" data-v><b>' + (s.velocity ?? 100) + '</b></div>'
+      : '<p class="pr-n">Clique une note pour la régler ici (hauteur, durée, vélocité).</p>')
+      + '<h5>ACCORDS · ' + NM[root].toUpperCase() + (minor ? ' MINEUR' : ' MAJEUR') + '</h5><div class="pr-ch">' + cs.map((c, i) => '<button data-c="' + i + '" title="Ajouter l’accord ' + c.name + (s ? ' sur la note choisie' : ' au début du pattern') + '">' + c.name + '</button>').join('') + '</div>'
+      + '<h5>OUTILS <small>' + (ids().length > 1 ? ids().length + ' notes' : s ? 'la note choisie' : 'tout le pattern') + '</small></h5>'
+      + '<div class="pr-r"><span>Quantifier</span><select data-q><option value="1">1/16</option><option value="2">1/8</option><option value="4">1/4</option></select><button data-qa>OK</button></div>'
+      + '<div class="pr-r"><span>Humaniser</span><button data-h>8 %</button></div>'
+      + '<div class="pr-r"><span>Transposer</span><button data-tr="-12">−12</button><button data-tr="-1">−1</button><button data-tr="1">+1</button><button data-tr="12">+12</button></div>'; }
+  function mount() { const w = document.querySelector('#jx .jx-ctr .jx-w[data-w=pianoroll]'); if (!w || !w.classList.contains('on')) return; let p = w.querySelector(':scope > #j22Pr');
+    if (!p) { p = document.createElement('aside'); p.id = 'j22Pr'; w.append(p); sig = '';
+      p.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const s = SEL();
+        if (b.dataset.t) run('transpose', +b.dataset.t); else if (b.dataset.tr) run('transpose', +b.dataset.tr);
+        else if (b.dataset.d && s) { const r = R(); const nd = Math.max(1, Math.min(r.steps - s.start, s.dur + (+b.dataset.d))); run('set', { dur: nd }); }
+        else if (b.dataset.c) addChord(chords()[+b.dataset.c]);
+        else if ('qa' in b.dataset) run('quantize', +p.querySelector('[data-q]').value);
+        else if ('h' in b.dataset) run('humanize', { timing: .08, velocity: 10, seed: Date.now() % 100000 });
+        sig = ''; setTimeout(() => paint(p), 50); });
+      p.addEventListener('change', e => { if (e.target.matches('[data-v]')) { run('set', { velocity: +e.target.value }); sig = ''; } });
+      p.addEventListener('input', e => { if (e.target.matches('[data-v]')) e.target.nextElementSibling.textContent = e.target.value; }); }
+    paint(p); }
+  __j22Every(() => { try { mount(); } catch (e) {} }, 300);
+})();
+
+/* Clavier flottant : on peut cliquer sur ses touches à la souris (avant, seules les touches du PC marchaient).
+   Avec « Écrire » allumé dans le Piano Roll, chaque clic pose la note, comme les touches du PC. */
+(function () {
+  const LOW = ['KeyZ', 'KeyS', 'KeyX', 'KeyD', 'KeyC', 'KeyV', 'KeyG', 'KeyB', 'KeyH', 'KeyN', 'KeyJ', 'KeyM', 'Comma', 'KeyL', 'Period', 'Semicolon', 'Slash'];
+  const HIGH = ['KeyQ', 'Digit2', 'KeyW', 'Digit3', 'KeyE', 'KeyR', 'Digit5', 'KeyT', 'Digit6', 'KeyY', 'Digit7', 'KeyU', 'KeyI', 'Digit9', 'KeyO', 'Digit0', 'KeyP', 'BracketLeft', 'Equal', 'BracketRight'];
+  const ev = (type, code, shift) => ({ type, code, key: '', shiftKey: !!shift, repeat: false, ctrlKey: false, altKey: false, metaKey: false, target: document.body, preventDefault() {}, stopImmediatePropagation() {}, stopPropagation() {} });
+  let down = null;
+  const codeOf = it => { const row = it.parentElement, kb = row && row.parentElement; if (!kb || !kb.classList.contains('kb')) return null; const r = [...kb.children].indexOf(row), i = [...row.children].indexOf(it); return (r === 0 ? HIGH : LOW)[i] || null; };
+  const up = () => { if (!down) return; try { window.__j22KeyHook && window.__j22KeyHook(ev('keyup', down)); } catch (e) {} down = null; };
+  document.addEventListener('pointerdown', e => { const it = e.target.closest && e.target.closest('#j158 .kb i'); if (!it || e.button !== 0) return; const c = codeOf(it); if (!c || !window.__j22KeyHook) return;
+    e.preventDefault(); e.stopPropagation(); up(); down = c; try { window.__j22KeyHook(ev('keydown', c, e.shiftKey)); } catch (x) {} }, true);
+  addEventListener('pointerup', up, true); addEventListener('pointercancel', up, true); addEventListener('blur', up);
 })();
 </script>
 </body></html>
