@@ -5086,6 +5086,16 @@ html body #jx#jx#jx .rk-ls>.rk-row:nth-child(4){--c:#A78BFA!important}
 html body #jx#jx#jx .rk-ls>.rk-row:nth-child(-n+4) .rk-nm{--c:inherit!important}
 /* bouton choisi (forme d'onde, onglet, outil…) : bien visible, en bleu */
 html body #jx#jx#jx .jx-ctr button.on:not(.play):not(.rk-led):not(.p):not([data-s]){background:rgba(122,162,255,.2)!important;color:#DCE6FF!important}
+/* Mixer · panneau Effets et bus : les cartes d'effet ne s'écrasent plus, la liste défile */
+html body #jx#jx#jx .cx-fx .ls{overflow-y:auto!important;min-height:0!important}
+html body #jx#jx#jx .cx-fx .ls>.slot{flex:0 0 auto!important;overflow:visible!important}
+/* voyant allumé / éteint de chaque effet : vert quand il marche */
+html body #jx#jx#jx .cx-fx .slot .row>button:first-child{width:14px!important;height:14px!important;min-width:14px!important;padding:0!important;border-radius:50%!important;background:#3A3F48!important;box-shadow:none!important;border:0!important}
+html body #jx#jx#jx .cx-fx.cx-fx.cx-fx .slot.slot .row>button:first-child.on{background:#3DDC97!important;box-shadow:0 0 8px rgba(61,220,151,.55)!important}
+/* bouton FX d'une tranche : reste vert quand il est allumé */
+html body #jx#jx#jx .cs.cs.cs .bt.bt button.b.on{background:#3DDC97!important;color:#0B0D10!important}
+/* écran peu haut : la tranche tient en entier (le fader rétrécit) */
+@media (max-height:700px){html.j22pgMix body #jx#jx .cx-st>.cs>.fz{min-height:70px!important}html.j22pgMix body #jx#jx .cs:not(.mst) .ins{height:min(120px,16vh)!important;max-height:min(120px,16vh)!important}html.j22pgMix body #jx#jx .cs .hd{margin-bottom:4px!important}html.j22pgMix body #jx#jx .cs .bt{margin-bottom:4px!important}}
 </style>
 <script id="j22Icones">
 /* JACK 22 v10.22 — ICÔNES JACK22 : les émojis et pictos écrits devant les libellés sont affichés comme icônes au trait fin
@@ -5810,14 +5820,14 @@ html body #jx#jx#jx .jx-ctr button.on:not(.play):not(.rk-led):not(.p):not([data-
 /* Version visible + mise à jour automatique : on voit toujours quelle version tourne, et si une plus récente est en ligne,
    un bandeau propose de recharger (rien n'est perdu : la session est gardée). */
 (function () {
-  const BUILD = '05/12 20h29';
+  const BUILD = '05/12 20h35';
   window.JACK22_BUILD = BUILD;
   __j22Every(() => { const pj = document.querySelector('#jx .jx-logo .jx-word') || document.querySelector('#jx .jx-proj'); if (!pj || pj.querySelector('.j22bd')) return; const s = document.createElement('small'); s.className = 'j22bd'; s.textContent = 'mise à jour du ' + BUILD; s.title = 'Date de cette version de JACK 22'; pj.append(s); }, 1000);
   if (!/^https?:/.test(location.protocol)) return;
   let shown = false;
   async function check() { if (shown || document.hidden) return; try {
     const r = await fetch(location.pathname + '?maj=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const t = await r.text();
-    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '05/12 20h29') return;
+    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '05/12 20h35') return;
     shown = true; const b = document.createElement('div'); b.id = 'j22Maj';
     b.innerHTML = '<span>Nouvelle version de JACK 22 en ligne (' + m[1] + ').</span><button type="button">Recharger</button><button type="button" class="x" title="Plus tard">✕</button>';
     b.querySelector('button').onclick = () => { try { window.Jack22Vision8?.remember?.(); } catch (e) {} location.replace(location.pathname + '?v=' + encodeURIComponent(m[1])); };
