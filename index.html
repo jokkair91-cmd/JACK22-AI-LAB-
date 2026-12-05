@@ -5107,6 +5107,20 @@ html body #jx#jx#jx .sy .e-k svg .fg{stroke:var(--sy)!important}
 html body #jx#jx#jx .sy .e-k output{color:#fff!important}
 html body #jx#jx#jx .sy .wv button.on{background:color-mix(in srgb,var(--sy) 32%,#12151A)!important;color:#fff!important;box-shadow:inset 0 0 0 1px var(--sy)!important}
 html body #jx#jx#jx .sy .sy-top button:has(.j22i){background:color-mix(in srgb,var(--sy) 22%,#181C22)!important;color:#fff!important}
+html body #jx#jx#jx .j22smp .sy-g{max-width:640px;padding:16px 18px!important}
+html body #jx#jx#jx .j22smp p{color:#A2A9B4;font-size:13px;line-height:1.5;margin:6px 0 12px}
+html body #jx#jx#jx .j22smp p b{color:#fff}
+html body #jx#jx#jx .j22smp .smp-r{display:flex;gap:8px 14px;align-items:baseline;flex-wrap:wrap;margin:6px 0;font-size:12.5px}
+html body #jx#jx#jx .j22smp .smp-r span{color:#6B7280;text-transform:uppercase;letter-spacing:.06em;font-size:10.5px}
+html body #jx#jx#jx .j22smp .smp-r b{color:#fff;font-weight:600;margin-right:10px}
+html body #jx#jx#jx .j22smp .smp-b{margin:14px 0 8px}
+html body #jx#jx#jx .j22smp button.go{height:36px!important;padding:0 16px!important;border-radius:9px!important;background:var(--sy,#7AA2FF)!important;color:#0B0D10!important;font-weight:600!important}
+html body #jx#jx#jx .j22smp .smp-n{font-size:12px;color:#6B7280}
+html body #jx#jx#jx .j22smp{grid-column:1/-1}
+/* ===== Taille générale un peu plus petite (tout reste utilisable) ===== */
+html{zoom:.9}
+/* les fenêtres qu'on déplace gardent l'échelle 1 (pour que la souris et la fenêtre bougent ensemble) */
+html body #j158, html body .j22rz, html body #jx#jx .px.j141open>.j112Bar{zoom:1.1111}
 </style>
 <script id="j22Icones">
 /* JACK 22 v10.22 — ICÔNES JACK22 : les émojis et pictos écrits devant les libellés sont affichés comme icônes au trait fin
@@ -5831,14 +5845,14 @@ html body #jx#jx#jx .sy .sy-top button:has(.j22i){background:color-mix(in srgb,v
 /* Version visible + mise à jour automatique : on voit toujours quelle version tourne, et si une plus récente est en ligne,
    un bandeau propose de recharger (rien n'est perdu : la session est gardée). */
 (function () {
-  const BUILD = '05/12 20h37';
+  const BUILD = '05/12 20h45';
   window.JACK22_BUILD = BUILD;
   __j22Every(() => { const pj = document.querySelector('#jx .jx-logo .jx-word') || document.querySelector('#jx .jx-proj'); if (!pj || pj.querySelector('.j22bd')) return; const s = document.createElement('small'); s.className = 'j22bd'; s.textContent = 'mise à jour du ' + BUILD; s.title = 'Date de cette version de JACK 22'; pj.append(s); }, 1000);
   if (!/^https?:/.test(location.protocol)) return;
   let shown = false;
   async function check() { if (shown || document.hidden) return; try {
     const r = await fetch(location.pathname + '?maj=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const t = await r.text();
-    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '05/12 20h37') return;
+    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '05/12 20h45') return;
     shown = true; const b = document.createElement('div'); b.id = 'j22Maj';
     b.innerHTML = '<span>Nouvelle version de JACK 22 en ligne (' + m[1] + ').</span><button type="button">Recharger</button><button type="button" class="x" title="Plus tard">✕</button>';
     b.querySelector('button').onclick = () => { try { window.Jack22Vision8?.remember?.(); } catch (e) {} location.replace(location.pathname + '?v=' + encodeURIComponent(m[1])); };
@@ -5913,6 +5927,24 @@ html body #jx#jx#jx .sy .sy-top button:has(.j22i){background:color-mix(in srgb,v
     const it = [...document.querySelectorAll('#jx aside.jx-br button.it')].find(b => (b.querySelector('span')?.textContent || '').trim() === name);
     let c = it && it.style.getPropertyValue('--c'); if (!c) { const d = it && it.closest('details'); c = d && d.querySelector('summary') ? getComputedStyle(d.querySelector('summary')).getPropertyValue('--c') : ''; }
     c = (c || '').trim() || hash(name); if (sy.style.getPropertyValue('--sy') !== c) sy.style.setProperty('--sy', c); }); }, 300);
+})();
+
+/* Synthé · Sampler : un vrai panneau au lieu du texte (choisir le son, sa note de base, attaque et relâchement) */
+(function () {
+  const boot = () => { const S = window.JACK22_SONS1022; if (!S || !S.panel) return setTimeout(boot, 400); if (S.panel.__smp) return;
+    const P0 = S.panel;
+    S.panel = function (b, k) { if (k !== 'sampler' && k !== 'sample97') return P0.apply(this, arguments);
+      const PR = window.JACK22_PRODUCTION; const cfg = (PR && PR.config && PR.config.sample) || {};
+      const box = document.createElement('div'); box.className = 'j22smp';
+      box.innerHTML = '<div class="sy-g"><h6>SAMPLER</h6><p>Le Sampler joue <b>ton propre son</b> (une voix, un bruit, une note d’instru) sur tout le clavier : plus la touche est haute, plus le son monte.</p>'
+        + '<div class="smp-r"><span>Son chargé</span><b>' + (cfg.clipId != null && cfg.clipId !== '' && cfg.clipId >= 0 ? 'oui' : 'aucun pour l’instant') + '</b></div>'
+        + '<div class="smp-r"><span>Note de base</span><b>' + (cfg.root || 60) + '</b><span>Attaque</span><b>' + (cfg.attack ?? '—') + ' s</b><span>Relâchement</span><b>' + (cfg.release ?? '—') + ' s</b></div>'
+        + '<div class="smp-b"><button type="button" class="go">Choisir le son et le régler</button></div>'
+        + '<p class="smp-n">Pas encore de son ? Importe un fichier audio (Fichier → Importer) ou enregistre une voix, puis reviens ici.</p></div>';
+      box.querySelector('.go').onclick = () => { try { PR.open('sample'); } catch (e) { try { window.JACK22_BAR112.toast('Réglages du sampler indisponibles.'); } catch (x) {} } };
+      b.append(box); return true; };
+    S.panel.__smp = true; };
+  boot();
 })();
 </script>
 </body></html>
@@ -12643,7 +12675,7 @@ html body.j93Workspace.c118Big #dockStage#dockStage.j108Notes>#roll#roll{flex:1 
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const EDITABLE = ['lead', 'bass', 'pad', 'pluck', 'sub808'].filter(k => PRESETS[k]);
+  const EDITABLE = ['lead', 'bass', 'pad', 'pluck', 'sub808', 'guitar'].filter(k => PRESETS[k]);
   const NAMES = { lead: 'JX-22 Lead', bass: 'JX-22 Bass', pad: 'JX-22 Pad', pluck: 'JX-22 Pluck', sub808: 'J-808 Sub' };
   const ORIG = JSON.parse(JSON.stringify(Object.fromEntries(EDITABLE.map(k => [k, PRESETS[k]]))));
   const WAVES = ['sine', 'triangle', 'sawtooth', 'square'];
