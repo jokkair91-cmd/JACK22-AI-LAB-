@@ -4863,6 +4863,10 @@ html.j22pgMix body #jx#jx .cs .ins>*{flex:0 0 auto!important}
 html.j22pgMix body #jx#jx .cs .kr .e-k svg{width:30px!important;height:30px!important}
 html.j22pgMix body #jx#jx .cs .ins button:not(.emp){height:26px!important;min-height:26px!important}
 html.j22pgMix body #jx#jx .cs:not(.mst) .ins{min-height:184px!important}
+html body #jx#jx .jx-proj .j22bd{display:block;font-size:9.5px;color:#6B7280;font-weight:500;letter-spacing:0;text-align:right;white-space:nowrap}
+#j22Maj{position:fixed;left:50%;top:60px;transform:translateX(-50%);z-index:3000;display:flex;align-items:center;gap:12px;background:#181C22;color:#ECEEF1;border-radius:12px;padding:10px 12px 10px 16px;box-shadow:0 12px 40px rgba(0,0,0,.6),inset 0 0 0 1px #7AA2FF;font:500 13px "Inter J22",Inter,sans-serif}
+#j22Maj button{height:32px;padding:0 14px;border:0;border-radius:8px;background:#7AA2FF;color:#0B0D10;font:600 13px "Inter J22",Inter,sans-serif;cursor:pointer}
+#j22Maj button.x{background:transparent;color:#A2A9B4;padding:0 8px}
 </style>
 <script id="j22Icones">
 /* JACK 22 v10.22 — ICÔNES JACK22 : les émojis et pictos écrits devant les libellés sont affichés comme icônes au trait fin
@@ -5582,6 +5586,25 @@ html.j22pgMix body #jx#jx .cs:not(.mst) .ins{min-height:184px!important}
     if (n === 0) { try { T.apply('Trap', true); } catch (e) { return; } }
     ST.data = { done: true }; };
   const t = setInterval(() => { try { go(); } catch (e) {} if (++tries > 30) clearInterval(t); }, 500);
+})();
+
+/* Version visible + mise à jour automatique : on voit toujours quelle version tourne, et si une plus récente est en ligne,
+   un bandeau propose de recharger (rien n'est perdu : la session est gardée). */
+(function () {
+  const BUILD = '05/12 19h22';
+  window.JACK22_BUILD = BUILD;
+  __j22Every(() => { const pj = document.querySelector('#jx .jx-proj'); if (!pj || pj.querySelector('.j22bd')) return; const s = document.createElement('small'); s.className = 'j22bd'; s.textContent = 'mise à jour du ' + BUILD; s.title = 'Date de cette version de JACK 22'; pj.append(s); }, 1000);
+  if (!/^https?:/.test(location.protocol)) return;
+  let shown = false;
+  async function check() { if (shown || document.hidden) return; try {
+    const r = await fetch(location.pathname + '?maj=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const t = await r.text();
+    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '05/12 19h22') return;
+    shown = true; const b = document.createElement('div'); b.id = 'j22Maj';
+    b.innerHTML = '<span>Nouvelle version de JACK 22 en ligne (' + m[1] + ').</span><button type="button">Recharger</button><button type="button" class="x" title="Plus tard">✕</button>';
+    b.querySelector('button').onclick = () => { try { window.Jack22Vision8?.remember?.(); } catch (e) {} location.replace(location.pathname + '?v=' + encodeURIComponent(m[1])); };
+    b.querySelector('.x').onclick = () => b.remove(); document.body.append(b);
+  } catch (e) {} }
+  setTimeout(check, 4000); setInterval(check, 90000); addEventListener('focus', check);
 })();
 </script>
 </body></html>
