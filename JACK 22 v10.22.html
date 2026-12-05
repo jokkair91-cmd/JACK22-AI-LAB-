@@ -4639,6 +4639,96 @@ html body #jx#jx .j112Bar.j22min>:not(.j22wh){display:none!important}
 html body #jx#jx .j112Bar>button:first-of-type:not(.j22wmin){display:none!important}
 html body #j158{cursor:grab}
 html body #j158.j22drag{cursor:grabbing;opacity:.95}
+/* ===== LOT 2 · CONSOLE comme la maquette : tranches larges, couleur de piste en haut, effets en liste, grand fader ===== */
+html body #jx#jx .cx{background:#0B0D10!important}
+html body #jx#jx .cx-top{background:#12151A!important;border-bottom:1px solid rgba(255,255,255,.07)!important;padding:8px 14px!important;gap:6px 8px!important}
+html body #jx#jx .cx-top .tag{color:#6B7280!important;letter-spacing:.14em!important;font-weight:600!important}
+html body #jx#jx .cx-top button.sc.has{box-shadow:inset 0 0 0 1px rgba(61,220,151,.6)!important;color:#3DDC97!important}
+html body #jx#jx .cx-main{grid-template-columns:minmax(0,1fr) 300px!important}
+html body #jx#jx .cx-st{gap:10px!important;padding:16px!important;align-items:stretch}
+html body #jx#jx .cs{flex:0 0 150px!important;gap:10px!important;padding:12px 10px 10px!important;border-radius:14px!important;background:#12151A!important;border:1px solid rgba(255,255,255,.07)!important;box-shadow:none!important}
+html body #jx#jx .cs::before{position:absolute;left:12px;right:12px;top:0;height:3px!important;margin:0!important;border-radius:0 0 3px 3px!important}
+html body #jx#jx .cs.sel{background:#181C22!important;border-color:rgba(122,162,255,.4)!important;box-shadow:none!important}
+html body #jx#jx .cs.mst{flex:0 0 200px!important;margin-left:auto;background:#181C22!important;--c:#ECEEF1!important}
+html body #jx#jx .cs .hd{align-items:center!important;gap:8px!important;padding-right:14px}
+html body #jx#jx .cs .hd .no{display:none!important}
+html body #jx#jx .cs .hd .n::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:1px}
+html body #jx#jx .cs .hd .n{font:600 12.5px 'Inter J22',Inter,sans-serif!important;color:#ECEEF1!important}
+html body #jx#jx .cs .lbl{display:none!important}
+html body #jx#jx .cs .ins{height:auto!important;min-height:112px;max-height:150px;gap:4px!important}
+html body #jx#jx .cs .ins button{height:26px!important;padding:0 8px!important;border-radius:7px!important;background:#20252D!important;border:0!important;font:500 12px 'Inter J22',Inter,sans-serif!important;color:#ECEEF1!important;gap:8px!important;flex:none}
+html body #jx#jx .cs .ins button i:not(.j22i){width:6px!important;height:6px!important;background:#3DDC97!important;box-shadow:none!important}
+html body #jx#jx .cs .ins button.off{color:#6B7280!important}
+html body #jx#jx .cs .ins button.emp{background:transparent!important;border:1px dashed rgba(255,255,255,.1)!important;color:#6B7280!important;justify-content:center}
+html body #jx#jx .cs .ins button.emp .j22i{margin-right:4px}
+html body #jx#jx .cs .ins button.emp::after{content:"Effet";font-size:12px}
+html body #jx#jx .cs .kr{min-height:0!important;grid-template-columns:repeat(4,1fr)!important;gap:2px!important}
+html body #jx#jx .cs .kr .e-k{transform:none!important}
+html body #jx#jx .cs .kr .e-k span{font-size:9px!important;color:#6B7280!important;letter-spacing:.04em!important}
+html body #jx#jx .cs .bt{gap:4px!important}
+html body #jx#jx .cs .bt button{width:30px!important;height:24px!important;border-radius:6px!important;border:0!important;background:#20252D!important;color:#A2A9B4!important;font:600 11px 'Inter J22',Inter,sans-serif!important}
+html body #jx#jx .cs .bt button.m.on{background:#F6C177!important;color:#111!important}
+html body #jx#jx .cs .bt button.s.on{background:#7AA2FF!important;color:#111!important}
+html body #jx#jx .cs .bt button.c.on{background:#ECEEF1!important;color:#111!important}
+html body #jx#jx .cs .bt button.b.on{background:#3DDC97!important;color:#111!important}
+html body #jx#jx .cs .fz{grid-template-columns:22px 34px 1fr!important;gap:6px!important;padding:4px 0}
+html body #jx#jx .cs.mst .fz{grid-template-columns:22px 34px 1fr 1fr!important}
+html body #jx#jx .cs .sc{color:#6B7280!important;font:500 9.5px 'Inter J22',Inter,sans-serif!important}
+html body #jx#jx .cs input[type=range]{-webkit-appearance:none;appearance:none;width:34px!important;background:transparent!important;accent-color:#ECEEF1}
+html body #jx#jx .cs input[type=range]::-webkit-slider-runnable-track{width:6px;border-radius:3px;background:#20252D}
+html body #jx#jx .cs input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:16px;border-radius:5px;background:linear-gradient(180deg,#3A414C,#262B33);box-shadow:0 2px 6px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.3);margin-left:-12px;border:0}
+html body #jx#jx .cs input[type=range]::-moz-range-thumb{width:30px;height:16px;border-radius:5px;background:#30363F;border:0}
+html body #jx#jx .cs canvas.vu{background:#20252D!important;border-radius:3px!important;max-width:14px;justify-self:start}
+html body #jx#jx .cs .ft{justify-content:center!important;gap:8px}
+html body #jx#jx .cs .ft .db{display:block;flex:1;text-align:center;background:#181C22;border-radius:7px;padding:5px 0;font:500 13px 'Inter J22',Inter,sans-serif!important;color:#ECEEF1!important}
+html body #jx#jx .cs.mst .ft .db{background:#20252D}
+html body #jx#jx .cs .ft .pk{display:none!important}
+html body #jx#jx .cs .clip{top:12px!important;right:10px!important;background:#20252D!important;border:0!important;border-radius:50%!important;width:8px!important;height:8px!important}
+html body #jx#jx .cs .clip.on{background:#FF3B4E!important;box-shadow:0 0 6px #FF3B4E!important}
+html body #jx#jx .cs .lufs{display:grid;grid-template-columns:1fr;gap:4px;text-align:center}
+html body #jx#jx .cs .lufs small{color:#6B7280!important;font:600 9.5px 'Inter J22',Inter,sans-serif!important;letter-spacing:.08em!important}
+html body #jx#jx .cs .lufs span{display:block;background:#20252D;border-radius:7px;padding:6px 0;font:500 14px 'Inter J22',Inter,sans-serif!important;color:#ECEEF1}
+html body #jx#jx .cx-fx{background:#12151A!important;border-left:1px solid rgba(255,255,255,.07)!important}
+html body #jx#jx .cx-fx .slot{background:#181C22!important;border:1px solid rgba(255,255,255,.06)!important}
+html body #jx#jx .cx-fx .slot .row small{color:#6B7280!important}
+html body #jx#jx .cx-fx .slot .row .on{background:#3DDC97!important;box-shadow:none!important}
+html body #jx#jx .cx-fx .add button{background:#ECEEF1!important;color:#0B0D10!important}
+html body #jx#jx .cx-an{background:#0B0D10!important;border-top:1px solid rgba(255,255,255,.07)!important}
+html body #jx#jx .cx-an .pn{background:#12151A!important;border:1px solid rgba(255,255,255,.06)!important}
+html body #jx#jx .cx-an .pn .t{color:#6B7280!important;letter-spacing:.12em!important;font-weight:600!important}
+html body #jx#jx .cs.mst{order:99}
+html body #jx#jx .cs .e-k svg path.fg{stroke:#ECEEF1!important}
+html body #jx#jx .j126AnBar,html body #jx#jx .cx-fx .snd small{color:#6B7280!important;letter-spacing:.12em!important}
+html body #jx#jx .j126AnBar{background:#0B0D10!important;border-top:1px solid rgba(255,255,255,.06)!important;font-weight:600!important}
+/* lot 2 : page Masters avec panneau de droite */
+#j22Ms .ms-wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}
+#j22Ms.min .ms-wrap{grid-template-columns:minmax(0,1fr) 360px}
+#j22Ms .ms-side{background:#12151A;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);padding:16px 16px 14px;position:sticky;top:0;display:flex;flex-direction:column;gap:8px}
+#j22Ms .ms-side h4{margin:8px 0 2px;font-size:10.5px;letter-spacing:.09em;color:#6B7280;font-weight:600;display:flex;align-items:center;justify-content:space-between}
+#j22Ms .ms-side h4:first-child{margin-top:0}
+#j22Ms .ms-side .ms-ab{margin-left:0;width:100%}
+html body #jx#jx #j22Ms .ms-side .ms-ab button{flex:1;font-size:12px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#j22Ms .ms-n{margin:0;color:#6B7280;font-size:11.5px;line-height:1.4}
+html body #jx#jx #j22Ms .ms-an{height:24px!important;padding:0 10px!important;font-size:11px!important;background:#181C22!important;color:#ECEEF1!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important;letter-spacing:0}
+#j22Ms .ms-big{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#j22Ms .ms-big>div{background:#0B0D10;border-radius:12px;padding:10px 12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+#j22Ms .ms-big small{display:block;font-size:10px;letter-spacing:.08em;color:#6B7280}
+#j22Ms .ms-big b{font-size:22px;font-weight:650;color:#ECEEF1;font-variant-numeric:tabular-nums}
+#j22Ms .ms-big b span{font-size:11px;color:#6B7280;font-weight:500;margin-left:4px}
+#j22Ms .ms-big>div.ok b{color:#3DDC97}
+#j22Ms .ms-spec{position:relative;height:96px;background:#0B0D10;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);overflow:hidden}
+#j22Ms .ms-spec canvas{width:100%;height:100%;display:block}
+#j22Ms .ms-spec span{position:absolute;inset:0;display:grid;place-items:center;color:#6B7280;font-size:11.5px}
+#j22Ms .ms-sl{display:flex;flex-direction:column;gap:6px}
+#j22Ms .ms-sl label{display:grid;grid-template-columns:64px 1fr 62px;align-items:center;gap:8px;font-size:12.5px;color:#A2A9B4}
+#j22Ms .ms-sl b{font-size:12px;color:#ECEEF1;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+#j22Ms .ms-sl input[type=range]{-webkit-appearance:none;appearance:none;height:4px;border-radius:4px;background:#2A3039;width:100%;margin:0}
+#j22Ms .ms-sl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#ECEEF1;box-shadow:0 0 0 3px rgba(122,162,255,.25)}
+#j22Ms .ms-sl input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#ECEEF1;border:0}
+#j22Ms .ms-go{display:flex;gap:8px;margin-top:6px}
+html body #jx#jx #j22Ms .ms-tg{flex:1;height:36px;background:#181C22;color:#ECEEF1;border:0;border-radius:10px;padding:0 10px;font:inherit;font-size:12.5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+html body #jx#jx #j22Ms .ms-side .ms-auto{flex:1}
+@media (max-width:1100px){#j22Ms .ms-wrap{grid-template-columns:1fr}#j22Ms .ms-side{position:static}}
 </style>
 <script id="j22Icones">
 /* JACK 22 v10.22 — ICÔNES JACK22 : les émojis et pictos écrits devant les libellés sont affichés comme icônes au trait fin
@@ -4988,19 +5078,60 @@ html body #j158.j22drag{cursor:grabbing;opacity:.95}
     const pills = ['Tous', ...Object.keys(FAM)].map(f => '<button type="button" class="ms-p' + (f === UI.fam ? ' on' : '') + '" data-f="' + esc(f) + '">' + esc(f) + '</button>').join('');
     const cards = Object.entries(R).filter(([, r]) => UI.fam === 'Tous' || r[0] === UI.fam).map(([k, r]) => { const c = FAM[r[0]], f = force(r[3]);
       return '<button type="button" class="mc' + (k === UI.cur ? ' sel' : '') + '" data-k="' + esc(k) + '" style="--c:' + c + '"><span class="mc-t"><span class="mc-f">' + esc(r[0]) + '</span>' + (k === UI.cur ? '<span class="mc-b">Actif</span>' : '') + '</span><b>' + esc(k.replace(/^JACK /, '')) + '</b><span class="mc-d">' + esc(r[6]) + '</span>' + crv(r[1], c) + '<span class="mc-ft"><span>Force</span><span class="mc-fo">' + [0, 1, 2, 3, 4].map(i => '<i class="' + (i < f ? 'on' : '') + '"></i>').join('') + '</span></span></button>'; }).join('');
-    box.innerHTML = '<div class="ms-hd"><b>Masters JACK</b><div class="ms-ps">' + pills + '</div><div class="ms-ab" role="group" aria-label="Comparer"><button type="button" data-ab="A" class="' + (UI.ab === 'A' ? 'on' : '') + '">A · sans</button><button type="button" data-ab="B" class="' + (UI.ab === 'B' ? 'on' : '') + '">B · avec master</button></div><button type="button" class="ms-auto">Master auto</button><button type="button" class="ms-fold" title="Replier">▴</button></div><div class="ms-g">' + cards + '</div>';
+    box.innerHTML = '<div class="ms-wrap"><div class="ms-left"><div class="ms-hd"><b>Masters JACK</b><div class="ms-ps">' + pills + '</div><button type="button" class="ms-fold" title="Replier">▴</button></div><div class="ms-g">' + cards + '</div></div>' + side() + '</div>';
+    sync(box); drawSpec(box);
   }
+  // ----- panneau de droite : comparer, mesure, spectre, réglages, master auto -----
+  const M = { meas: null, spec: null, busy: false, target: -11 };
+  const g = id => Number(document.getElementById(id)?.value ?? 0);
+  const fmt = (v, u, d = 1) => Number.isFinite(v) ? v.toFixed(d).replace('.', ',') + (u ? '<span>' + u + '</span>' : '') : '—';
+  const SL = [['low', 'Grave', -12, 12, 1, 'dB'], ['mid', 'Médium', -12, 12, 1, 'dB'], ['high', 'Aigu', -12, 12, 1, 'dB'], ['warmth', 'Chaleur', 0, 100, 1, '%'], ['width', 'Largeur', 50, 160, 1, '%'], ['drive', 'Force', 0, 12, .5, 'dB']];
+  function cur(k) { const PK = window.JACK22_PACKS, X = window.JACK22_MASTERS1022; if (k === 'low') return g('fxLow'); if (k === 'mid') return g('fxMid'); if (k === 'high') return g('fxHigh'); if (k === 'warmth') return X.color().warmth; if (k === 'width') return X.color().width; if (k === 'drive') return PK ? (PK.limit.on ? PK.limit.drive || 0 : 0) : 0; return 0; }
+  function setK(k, v) { const X = window.JACK22_MASTERS1022, PK = window.JACK22_PACKS; const ids = { low: 'fxLow', mid: 'fxMid', high: 'fxHigh' };
+    if (ids[k]) { const e = document.getElementById(ids[k]); if (e) { e.value = String(v); e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); } }
+    else if (k === 'warmth') X.setColor(v, X.color().width); else if (k === 'width') X.setColor(X.color().warmth, v);
+    else if (k === 'drive' && PK) PK.setLimit({ ...PK.limit, on: true, ceiling: PK.limit.ceiling ?? -1, drive: v }); }
+  const sv = (k, v) => { const s = SL.find(x => x[0] === k); const u = s[5]; return (k === 'low' || k === 'mid' || k === 'high') ? (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + ' dB' : k === 'drive' ? '+' + String(v).replace('.', ',') + ' dB' : Math.round(v) + ' %'; };
+  function side() {
+    const m = M.meas, ok = v => v ? ' ok' : '';
+    return '<aside class="ms-side"><h4>COMPARER</h4><div class="ms-ab" role="group" aria-label="Comparer"><button type="button" data-ab="A" class="' + (UI.ab === 'A' ? 'on' : '') + '">A · sans master</button><button type="button" data-ab="B" class="' + (UI.ab === 'B' ? 'on' : '') + '">B · ' + esc(UI.cur ? UI.cur.replace(/^JACK /, '') : 'avec master') + '</button></div><p class="ms-n">Même volume dans les deux cas (approché) : tu entends le changement, pas juste « plus fort ».</p>'
+      + '<h4>MESURE DU MORCEAU <button type="button" class="ms-an">' + (M.busy ? 'Calcul…' : 'Analyser') + '</button></h4><div class="ms-big"><div class="' + ok(m && Math.abs(m.lufs - M.target) <= 1) + '"><small>LOUDNESS</small><b>' + fmt(m && m.lufs, 'LUFS') + '</b></div><div class="' + ok(m && m.dbtp <= -1) + '"><small>CRÊTE</small><b>' + fmt(m && m.dbtp, 'dBTP') + '</b></div><div><small>DYNAMIQUE</small><b>' + fmt(m && (m.dbtp - m.lufs), 'LU') + '</b></div><div><small>STÉRÉO</small><b>' + fmt(m && m.corr, '', 2) + '</b></div></div>'
+      + '<div class="ms-spec"><canvas></canvas>' + (M.spec ? '' : '<span>Le spectre s’affiche après « Analyser ».</span>') + '</div>'
+      + '<h4>RÉGLAGES DU MASTER</h4><div class="ms-sl">' + SL.map(([k, l, a, b, st]) => '<label><span>' + l + '</span><input type="range" data-k="' + k + '" min="' + a + '" max="' + b + '" step="' + st + '"><b data-v="' + k + '"></b></label>').join('') + '</div>'
+      + '<div class="ms-go"><select class="ms-tg" aria-label="Cible">' + [[-14, 'Cible : −14 LUFS'], [-11, 'Cible : −11 LUFS'], [-9, 'Cible : −9 LUFS'], [-16, 'Cible : −16 LUFS']].map(([v, t]) => '<option value="' + v + '"' + (v === M.target ? ' selected' : '') + '>' + t + '</option>').join('') + '</select><button type="button" class="ms-auto">Master auto</button></div><p class="ms-n ms-msg" role="status"></p></aside>';
+  }
+  function sync(box) { for (const i of box.querySelectorAll('.ms-sl input')) { if (document.activeElement === i) continue; const k = i.dataset.k, v = cur(k); i.value = v; const o = box.querySelector('[data-v=' + k + ']'); if (o) o.textContent = sv(k, v); } }
+  function corr(ch) { const L = ch[0], R = ch[1] || ch[0]; let a = 0, b = 0, c = 0; for (let i = 0; i < L.length; i += 4) { a += L[i] * R[i]; b += L[i] * L[i]; c += R[i] * R[i]; } return b > 1e-9 && c > 1e-9 ? a / Math.sqrt(b * c) : 1; }
+  function spectrum(ch, sr) { const N = 2048, mono = ch[0], out = new Float64Array(N / 2); let frames = 0; const step = Math.max(N, Math.floor(mono.length / 80));
+    const re = new Float64Array(N), im = new Float64Array(N);
+    for (let s = 0; s + N <= mono.length; s += step) { for (let i = 0; i < N; i++) { const w = .5 - .5 * Math.cos(2 * Math.PI * i / (N - 1)); re[i] = ((ch[1] ? (mono[s + i] + ch[1][s + i]) / 2 : mono[s + i])) * w; im[i] = 0; }
+      for (let i = 1, j = 0; i < N; i++) { let bit = N >> 1; for (; j & bit; bit >>= 1) j ^= bit; j ^= bit; if (i < j) { [re[i], re[j]] = [re[j], re[i]]; } }
+      for (let len = 2; len <= N; len <<= 1) { const ang = -2 * Math.PI / len, wr = Math.cos(ang), wi = Math.sin(ang); for (let i = 0; i < N; i += len) { let cr = 1, ci = 0; for (let k = 0; k < len / 2; k++) { const ur = re[i + k], ui = im[i + k], vr = re[i + k + len / 2] * cr - im[i + k + len / 2] * ci, vi = re[i + k + len / 2] * ci + im[i + k + len / 2] * cr; re[i + k] = ur + vr; im[i + k] = ui + vi; re[i + k + len / 2] = ur - vr; im[i + k + len / 2] = ui - vi; const t = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = t; } } }
+      for (let k = 0; k < N / 2; k++) out[k] += Math.hypot(re[k], im[k]); frames++; }
+    for (let k = 0; k < N / 2; k++) out[k] = 20 * Math.log10(out[k] / Math.max(1, frames) + 1e-9); return { db: out, sr, N }; }
+  function drawSpec(box) { const cv = box.querySelector('.ms-spec canvas'); if (!cv || !M.spec) return; const W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return; cv.width = W * devicePixelRatio; cv.height = H * devicePixelRatio; const c = cv.getContext('2d'); c.scale(devicePixelRatio, devicePixelRatio);
+    const { db, sr, N } = M.spec, fx = f => Math.log(f / 30) / Math.log(18000 / 30) * W; let mx = -Infinity; for (const v of db) mx = Math.max(mx, v); const y = v => H - Math.max(0, Math.min(1, (v - (mx - 70)) / 72)) * H;
+    const col = (UI.cur && FAM[R[UI.cur][0]]) || '#7AA2FF'; c.beginPath(); c.moveTo(0, H); for (let k = 2; k < N / 2; k++) { const f = k * sr / N; if (f < 30 || f > 18000) continue; c.lineTo(fx(f), y(db[k])); } c.lineTo(W, H); c.closePath();
+    const gr = c.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, col + '88'); gr.addColorStop(1, col + '00'); c.fillStyle = gr; c.fill(); c.strokeStyle = col; c.lineWidth = 1.5; c.beginPath(); let first = true; for (let k = 2; k < N / 2; k++) { const f = k * sr / N; if (f < 30 || f > 18000) continue; first ? c.moveTo(fx(f), y(db[k])) : c.lineTo(fx(f), y(db[k])); first = false; } c.stroke();
+    c.fillStyle = '#6B7280'; c.font = '10px Inter J22, Inter, sans-serif'; for (const [f, t] of [[100, '100'], [1000, '1k'], [10000, '10k']]) c.fillText(t, fx(f) + 3, H - 4); }
+  async function analyse(box) { if (M.busy) return; M.busy = true; paint(box); try { const r = await window.JACK22_MASTER8.renderMix(); const m = window.JACK22_MASTER8.measure(r.ch, r.sr); M.meas = { ...m, corr: corr(r.ch) }; M.spec = spectrum(r.ch, r.sr); if (!Number.isFinite(m.lufs)) toast('Le morceau est silencieux : rien à mesurer.'); } catch (e) { toast(e.message); } M.busy = false; paint(box); }
+  async function auto(box) { if (M.busy) return; const MJ = window.JACK22_MASTERS114; M.busy = true; const msg = () => box.querySelector('.ms-msg'); try { const r = await MJ.auto(UI.cur || 'JACK Signature', M.target, s => { const e = msg(); if (e) e.textContent = s; }); UI.cur = UI.cur || 'JACK Signature'; M.meas = { lufs: r.lufs, dbtp: r.dbtp, corr: M.meas ? M.meas.corr : NaN }; M.busy = false; paint(box); const e = msg(); if (e) e.textContent = r.reached ? 'Cible atteinte : ' + r.lufs.toFixed(1).replace('.', ',') + ' LUFS.' : 'Cible non atteinte (' + r.lufs.toFixed(1).replace('.', ',') + ' LUFS).'; } catch (e) { M.busy = false; toast(e.message); paint(box); } }
   function mount() {
     const top = document.querySelector('#jx .ma-top'); if (!top) return; let box = document.getElementById('j22Ms');
     if (!box || box.previousElementSibling !== top) { box?.remove(); box = document.createElement('div'); box.id = 'j22Ms'; top.after(box); paint(box);
       box.onclick = e => { const b = e.target.closest('button'); if (!b) return; const MJ = window.JACK22_MASTERS114;
         if (b.dataset.f) { UI.fam = b.dataset.f; paint(box); return; }
         if (b.dataset.ab) { setAB(b.dataset.ab, box); return; }
-        if (b.classList.contains('ms-auto')) { MJ.open(); return; }
+        if (b.classList.contains('ms-auto')) { auto(box); return; }
+        if (b.classList.contains('ms-an')) { analyse(box); return; }
         if (b.classList.contains('ms-fold')) { box.classList.toggle('min'); b.textContent = box.classList.contains('min') ? '▾' : '▴'; return; }
-        if (b.dataset.k) { if (UI.ab === 'A') { UI.saved = null; UI.ab = 'B'; } try { MJ.apply(b.dataset.k); UI.cur = b.dataset.k; paint(box); toast('« ' + b.dataset.k.replace(/^JACK /, '') + ' » appliqué au master.', 2200); } catch (x) { toast(x.message); } } };
+        if (b.dataset.k && b.classList.contains('mc')) { if (UI.ab === 'A') { UI.saved = null; UI.ab = 'B'; } try { MJ.apply(b.dataset.k); UI.cur = b.dataset.k; paint(box); toast('« ' + b.dataset.k.replace(/^JACK /, '') + ' » appliqué au master.', 2200); } catch (x) { toast(x.message); } } };
+      box.addEventListener('input', e => { const i = e.target; if (i.matches('.ms-sl input')) { const k = i.dataset.k, v = Number(i.value); setK(k, v); const o = box.querySelector('[data-v=' + k + ']'); if (o) o.textContent = sv(k, v); } });
+      box.addEventListener('change', e => { const i = e.target; if (i.matches('.ms-sl input')) { try { window.Jack22Vision8?.remember(); } catch (x) {} } if (i.matches('.ms-tg')) { M.target = Number(i.value); } });
+      new ResizeObserver(() => drawSpec(box)).observe(box);
     }
   }
+  __j22Every(() => { const box = document.getElementById('j22Ms'); if (box && box.offsetParent) sync(box); }, 1000);
   __j22Every(mount, 600);
   // on ne quitte jamais la page en position A (sans master) : retour automatique à B
   __j22Every(() => { if (UI.ab === 'A' && !document.querySelector('#jx .ma-top')?.offsetParent) { const box = document.getElementById('j22Ms'); if (box) setAB('B', box); } }, 800);
