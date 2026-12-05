@@ -5879,14 +5879,14 @@ html body #jx#jx#jx .pr-top .j143d.on{height:32px!important;border-radius:9px!im
 /* Version visible + mise à jour automatique : on voit toujours quelle version tourne, et si une plus récente est en ligne,
    un bandeau propose de recharger (rien n'est perdu : la session est gardée). */
 (function () {
-  const BUILD = '05/12 23h38';
+  const BUILD = '05/12 23h48';
   window.JACK22_BUILD = BUILD;
   __j22Every(() => { const pj = document.querySelector('#jx .jx-logo .jx-word') || document.querySelector('#jx .jx-proj'); if (!pj || pj.querySelector('.j22bd')) return; const s = document.createElement('small'); s.className = 'j22bd'; s.textContent = 'mise à jour du ' + BUILD; s.title = 'Date de cette version de JACK 22'; pj.append(s); }, 1000);
   if (!/^https?:/.test(location.protocol)) return;
   let shown = false;
   async function check() { if (shown || document.hidden) return; try {
     const r = await fetch(location.pathname + '?maj=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const t = await r.text();
-    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '05/12 23h38') return;
+    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '05/12 23h48') return;
     shown = true; const b = document.createElement('div'); b.id = 'j22Maj';
     b.innerHTML = '<span>Nouvelle version de JACK 22 en ligne (' + m[1] + ').</span><button type="button">Recharger</button><button type="button" class="x" title="Plus tard">✕</button>';
     b.querySelector('button').onclick = () => { try { window.Jack22Vision8?.remember?.(); } catch (e) {} location.replace(location.pathname + '?v=' + encodeURIComponent(m[1])); };
@@ -6071,6 +6071,19 @@ html body #jx#jx#jx .pr-top .j143d.on{height:32px!important;border-radius:9px!im
 /* après un clic sur un bouton du Piano Roll (Écrire, Oct, Quantifier…), les touches du PC repartent tout de suite vers le piano
    (avant, il fallait recliquer ailleurs : le bouton gardait le clavier) */
 (function () { document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#jx .pr-top button, #j22Pr button, #j158 button'); if (b) setTimeout(() => { try { b.blur(); } catch (x) {} }, 0); }, true); })();
+
+/* Liste des instruments → clavier : quand tu cliques un son dans la liste de gauche, il devient le son du Clavier
+   (souris ou touches du PC). Avant, le Clavier gardait le son de la piste ouverte (souvent le piano). */
+(function () {
+  let pickAt = 0, last = '';
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#jx aside.jx-br button.it')) pickAt = performance.now(); }, true);
+  function hook() { let E; try { E = engine; } catch (x) { return; } if (!E || E.startVoice.__j22pick) return; const o = E.startVoice;
+    E.startVoice = function (src, k) { try { if (src == null && performance.now() - pickAt < 600 && k) choose(k); } catch (x) {} return o.apply(this, arguments); }; E.startVoice.__j22pick = true; }
+  function choose(k) { const s = document.querySelector('#j158 select'); if (!s) return; const opt = [...s.options].find(o => o.value === k); if (!opt || s.value === k) return;
+    s.value = k; s.dispatchEvent(new Event('change', { bubbles: true })); if (last !== k) { last = k; const open = !!document.getElementById('j158')?.getClientRects().length;
+      try { window.JACK22_BAR112.toast('Clavier : ' + opt.text.replace(/^[^\p{L}\d]+/u, '') + (open ? '' : ' — ouvre le Clavier (bouton Clavier ou touche ²) pour le jouer.'), 3500); } catch (x) {} } }
+  __j22Every(hook, 500);
+})();
 </script>
 </body></html>
 <style id="jack22Workspace93Styles">
