@@ -4626,6 +4626,18 @@ html:not(.j22pass) body #jx#jx .j130Band{display:none!important}
 html body #jxToast.jx-toast,html body .jx-toast{background:#1B1F26!important;color:#ECEEF1!important;border:1px solid rgba(255,255,255,.09)!important;border-left:3px solid #7AA2FF!important;border-radius:12px!important;box-shadow:0 20px 50px -16px rgba(0,0,0,.85)!important;font:500 13px 'Inter J22',Inter,'Segoe UI',sans-serif!important}
 html body #j158{max-width:min(1040px,96vw)!important}
 html body #j158 select{max-width:230px}
+/* grande barre d'outils détachée : fenêtre flottante, taille limitée */
+html body #jx#jx .px.j141open>.j112Bar{position:fixed!important;left:var(--j22l,24px)!important;top:var(--j22t,640px)!important;right:auto!important;bottom:auto!important;width:var(--j22w,900px)!important;height:var(--j22h,auto)!important;min-width:420px!important;max-width:min(1200px,80vw)!important;min-height:44px!important;max-height:min(60vh,520px)!important;resize:both!important;overflow:auto!important;z-index:1850!important;padding:0 8px 8px!important;flex-wrap:wrap!important;align-content:flex-start!important}
+html body #jx#jx .j112Bar.j22drag{opacity:.92;user-select:none}
+html body #jx#jx .j112Bar .j22wh{order:-999!important;position:sticky;top:0;z-index:2;flex:0 0 100%;display:flex;align-items:center;gap:10px;height:40px;margin:0 -8px 4px;padding:0 8px 0 6px;background:#181C22;border-bottom:1px solid rgba(255,255,255,.07);cursor:grab;touch-action:none}
+html body #jx#jx .j112Bar .j22wh b{font-size:13px;font-weight:600;color:#ECEEF1}
+html body #jx#jx .j112Bar .j22wh small{color:#6B7280;font-size:11.5px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #jx#jx .j112Bar .j22wh button{height:28px!important;padding:0 10px!important;font-size:12px!important}
+html body #jx#jx .j112Bar.j22min{height:auto!important;resize:none!important;overflow:hidden!important;max-height:44px!important}
+html body #jx#jx .j112Bar.j22min>:not(.j22wh){display:none!important}
+html body #jx#jx .j112Bar>button:first-of-type:not(.j22wmin){display:none!important}
+html body #j158{cursor:grab}
+html body #j158.j22drag{cursor:grabbing;opacity:.95}
 </style>
 <script id="j22Icones">
 /* JACK 22 v10.22 — ICÔNES JACK22 : les émojis et pictos écrits devant les libellés sont affichés comme icônes au trait fin
@@ -5164,6 +5176,51 @@ html body #j158 select{max-width:230px}
     }
   }
   __j22Every(tidy, 500); tidy();
+})();
+
+/* ---------- FENÊTRES FLOTTANTES (v10.22) : la grande barre d'outils se détache, se déplace, se réduit et se redimensionne
+   (taille limitée) ; la Playlist reste visible et utilisable en dessous. Le clavier s'attrape n'importe où sur son fond. ---------- */
+(() => {
+  'use strict';
+  const get = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch (e) { return d; } }, set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const INTER = 'button,select,input,textarea,label,a,output,canvas,[role=slider],.e-k,.kb i,.fx';
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  function dragger(box, handle, key, onEnd, setPos) {
+    setPos = setPos || ((x, y) => { box.style.left = x + 'px'; box.style.top = y + 'px'; box.style.bottom = 'auto'; box.style.right = 'auto'; });
+    let d = null;
+    handle.addEventListener('pointerdown', e => { if (e.button !== 0 || e.target.closest(INTER)) return; const r = box.getBoundingClientRect(); d = { dx: e.clientX - r.left, dy: e.clientY - r.top }; try { handle.setPointerCapture(e.pointerId); } catch (x) {} box.classList.add('j22drag'); e.preventDefault(); });
+    handle.addEventListener('pointermove', e => { if (!d) return; const r = box.getBoundingClientRect(); const x = clamp(e.clientX - d.dx, 0, innerWidth - Math.min(r.width, innerWidth) ), y = clamp(e.clientY - d.dy, 0, innerHeight - 40); setPos(x, y); });
+    const end = () => { if (!d) return; d = null; box.classList.remove('j22drag'); const r = box.getBoundingClientRect(); onEnd({ x: Math.round(r.left), y: Math.round(r.top) }); };
+    handle.addEventListener('pointerup', end); handle.addEventListener('pointercancel', end);
+  }
+  // ----- clavier : attrapable sur tout son fond -----
+  const kbd = () => { const box = document.getElementById('j158'); if (!box || box.__j22d) return; box.__j22d = true;
+    dragger(box, box, 'jack22.clavier.pos', p => { try { localStorage.setItem('jack22.clavier.pos', JSON.stringify(p)); } catch (e) {} }); };
+  // ----- grande barre d'outils : fenêtre flottante -----
+  const W = { key: 'jack22.outils.win' };
+  function place(bar) {
+    const s = get(W.key, null) || {}; const w = clamp(s.w || 900, 420, Math.min(1200, innerWidth * .8)), h = s.h ? clamp(s.h, 44, Math.min(innerHeight * .6, 520)) : null;
+    const x = clamp(s.x ?? 24, 0, innerWidth - 200), y = clamp(s.y ?? (innerHeight - (h || 300) - 30), 60, innerHeight - 44);
+    bar.style.setProperty('--j22l', x + 'px'); bar.style.setProperty('--j22t', y + 'px'); bar.style.setProperty('--j22w', w + 'px'); if (h) bar.style.setProperty('--j22h', h + 'px'); else bar.style.removeProperty('--j22h');
+    bar.classList.toggle('j22min', !!s.min);
+  }
+  function header(bar) {
+    let h = bar.querySelector(':scope > .j22wh'); if (h) return h;
+    h = document.createElement('div'); h.className = 'j22wh';
+    h.innerHTML = '<span class="j22grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><b>Outils</b><small>glisse pour déplacer · coin en bas à droite pour la taille</small>';
+    const mini = document.createElement('button'); mini.type = 'button'; mini.className = 'j22wmin'; mini.title = 'Réduire / agrandir';
+    const close = document.createElement('button'); close.type = 'button'; close.className = 'j22wclose'; close.title = 'Fermer (Échap)'; close.textContent = '✕';
+    const syncMini = () => { mini.textContent = bar.classList.contains('j22min') ? 'Agrandir' : 'Réduire'; };
+    mini.onclick = e => { e.stopPropagation(); bar.classList.toggle('j22min'); set(W.key, { ...get(W.key, {}), min: bar.classList.contains('j22min') }); syncMini(); };
+    close.onclick = e => { e.stopPropagation(); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); };
+    h.append(mini, close); syncMini(); bar.prepend(h);
+    dragger(bar, h, W.key, p => { set(W.key, { ...get(W.key, {}), x: p.x, y: p.y }); bar.style.setProperty('--j22l', p.x + 'px'); bar.style.setProperty('--j22t', p.y + 'px'); }, (x, y) => { bar.style.setProperty('--j22l', x + 'px'); bar.style.setProperty('--j22t', y + 'px'); });
+    new ResizeObserver(() => { if (!bar.offsetParent || bar.classList.contains('j22min') || bar.classList.contains('j22drag')) return; const r = bar.getBoundingClientRect(); if (r.width < 50) return; const s = get(W.key, {}); const w = Math.round(r.width), hh = Math.round(r.height); if (Math.abs((s.w || 0) - w) > 2 || Math.abs((s.h || 0) - hh) > 2) set(W.key, { ...s, w, h: hh }); }).observe(bar);
+    return h;
+  }
+  const fit = bar => { if (!bar.offsetParent) return; const r = bar.getBoundingClientRect(); if (r.bottom > innerHeight - 8 || r.right > innerWidth - 8) { const x = clamp(r.left, 0, Math.max(0, innerWidth - r.width - 8)), y = clamp(r.top, 56, Math.max(56, innerHeight - r.height - 8)); bar.style.setProperty('--j22l', x + 'px'); bar.style.setProperty('--j22t', y + 'px'); } };
+  const tick = () => { kbd(); const bar = document.getElementById('j112Bar'); if (!bar) return; header(bar); if (!bar.__j22p) { bar.__j22p = true; place(bar); } fit(bar); };
+  __j22Every(tick, 500); tick(); addEventListener('resize', () => { const bar = document.getElementById('j112Bar'); if (bar) place(bar); });
 })();
 </script>
 </body></html>
