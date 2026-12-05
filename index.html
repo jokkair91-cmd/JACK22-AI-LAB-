@@ -4613,9 +4613,7 @@ html body #j158 .kb i.dn{background:var(--k,#7AA2FF)!important;color:#111!import
 html body #jx#jx #j112Bar{border:1px solid rgba(255,255,255,.08)!important;background:#12151A!important;box-shadow:0 20px 50px -20px rgba(0,0,0,.8)!important;border-radius:12px!important}
 html body #jx#jx #j112Bar .grp{border:0!important;background:transparent!important;box-shadow:none!important;gap:6px 8px!important;padding:6px 8px!important;border-bottom:1px solid rgba(255,255,255,.05)!important}
 html body #jx#jx #j112Bar .tag,html body #jx#jx #j112Bar .ttl,html body #jx#jx #j112Bar .lb{color:#6B7280!important;letter-spacing:.12em!important;font-weight:600!important;font-size:10px!important}
-html body #jx#jx #j112Bar .grp > .j22x{display:none!important}
-html body #jx#jx #j112Bar .grp.j22all > .j22x{display:revert!important}
-html body #jx#jx #j112Bar .grp.j22all > label.j22x{display:inline-flex!important}
+html body #jx#jx #j112Bar .grp:not(.j22all) > [data-j22x],html body #jx#jx #j112Bar .grp:not(.j22all) > .j131Cap,html body #jx#jx #j112Bar .grp:not(.j22all) > .j137Star,html body #jx#jx #j112Bar .grp:not(.j22all) > .j120Len,html body #jx#jx #j112Bar .grp:not(.j22all) > .j121Auto{display:none!important}
 html body #jx#jx #j112Bar .grp.j130{display:none!important}
 html body #jx#jx #j112Bar.j22passOn .grp.j130{display:flex!important}
 html body #jx#jx #j112Bar .j22more{background:transparent!important;color:#9DBBFF!important;font-weight:500!important}
@@ -5158,11 +5156,11 @@ html body #j158 select{max-width:230px}
     const bar = document.getElementById('j112Bar'); if (!bar) return;
     for (const row of bar.querySelectorAll(':scope > .grp')) {
       const tag = T(row.querySelector('.tag, .ttl') || row);
-      if (/^REC/.test(tag)) { let n = 0; for (const c of row.children) { if (c.classList.contains('j22more')) continue; const x = SEC.rec.test(T(c).replace(/^[^\p{L}\d]+/u, '')) || c.classList.contains('j137Star') || c.classList.contains('j131Cap'); c.classList.toggle('j22x', x); n += x; } if (n) more(row, 'Plus'); }
-      else if (row.classList.contains('j119')) { let n = 0, inF = false; for (const c of row.children) { if (c.classList.contains('j22more') || c.classList.contains('j22pass')) continue; if (c.classList.contains('lb')) inF = /FONDU/.test(T(c)); const x = inF || (c.tagName === 'BUTTON' && SEC.prise.test(T(c).replace(/^[^\p{L}\d]+/u, ''))); c.classList.toggle('j22x', !!x); n += !!x; }
+      if (/^REC/.test(tag)) { let n = 0; for (const c of row.children) { if (c.classList.contains('j22more')) continue; const x = SEC.rec.test(T(c).replace(/^[^\p{L}\d]+/u, '')) || c.classList.contains('j137Star') || c.classList.contains('j131Cap'); c.toggleAttribute('data-j22x', !!x); n += x; } if (n) more(row, 'Plus'); }
+      else if (row.classList.contains('j119')) { let n = 0, inF = false; for (const c of row.children) { if (c.classList.contains('j22more') || c.classList.contains('j22pass')) continue; if (c.classList.contains('lb')) inF = /FONDU/.test(T(c)); const x = inF || (c.tagName === 'BUTTON' && SEC.prise.test(T(c).replace(/^[^\p{L}\d]+/u, ''))); c.toggleAttribute('data-j22x', !!x); n += !!x; }
         if (!row.querySelector('.j22pass')) { const p = document.createElement('button'); p.type = 'button'; p.className = 'j22pass'; p.textContent = 'Refaire un passage'; p.onclick = e => { e.stopPropagation(); bar.classList.toggle('j22passOn'); document.documentElement.classList.toggle('j22pass', bar.classList.contains('j22passOn')); p.classList.toggle('on', bar.classList.contains('j22passOn')); }; const m = row.querySelector(':scope > .j22more'); m ? m.before(p) : row.append(p); }
         if (n) more(row, 'Plus'); }
-      else if (row.classList.contains('j124')) { let n = 0; for (const c of row.children) { if (c.classList.contains('j22more')) continue; const x = (c.matches('label.fx') || c.tagName === 'SELECT') && SEC.fx.test(T(c).replace(/^[^\p{L}\d]+/u, '')); c.classList.toggle('j22x', x); n += x; } if (n) more(row, 'Plus d’effets (' + n + ')'); }
+      else if (row.classList.contains('j124')) { let n = 0; for (const c of row.children) { if (c.classList.contains('j22more')) continue; const x = (c.matches('label.fx') || c.tagName === 'SELECT') && SEC.fx.test(T(c).replace(/^[^\p{L}\d]+/u, '')); c.toggleAttribute('data-j22x', !!x); n += x; } if (n) more(row, 'Plus d’effets (' + n + ')'); }
     }
   }
   __j22Every(tidy, 500); tidy();
