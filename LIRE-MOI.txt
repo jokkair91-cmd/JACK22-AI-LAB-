@@ -1,3 +1,3 @@
 JACK 22 v10.22 - version de travail (05/12/2026).
 Fichier : "JACK 22 v10.22.html" (identique a index.html).
-Base : JACK 22 v8.2, seul le titre change.
+Lot 1 : style Studio Pro, menus ranges, Effacer/Charger, masters, reglages de tous les sons, clavier flottant, vue voix epuree, textes harmonises.
