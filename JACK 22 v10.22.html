@@ -4837,6 +4837,26 @@ html body #jx#jx .mm-s .fd input[type=range]{-webkit-appearance:none!important;a
 html body #jx#jx .mm-s .fd input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:10px;border-radius:3px;background:#ECEEF1;box-shadow:0 1px 4px rgba(0,0,0,.6)}
 html body #jx#jx .mm-s .fd input[type=range]::-moz-range-thumb{width:22px;height:10px;border-radius:3px;background:#ECEEF1;border:0}
 html body #jx#jx .mm-s .n{font-size:9.5px!important;letter-spacing:0!important}
+/* fader de la page Mixer façon maquette */
+html.j22pgMix body #jx#jx .cs .fz{display:flex!important;justify-content:center;align-items:stretch;gap:10px;position:relative;padding-left:22px!important}
+html.j22pgMix body #jx#jx .cs .fz .sc{position:absolute!important;left:0;top:0;bottom:0;width:20px}
+html.j22pgMix body #jx#jx .cs .fz input[type=range]{-webkit-appearance:none!important;appearance:none!important;width:30px!important;background:transparent!important;margin:0!important}
+html.j22pgMix body #jx#jx .cs .fz input[type=range]::-webkit-slider-runnable-track{width:4px;background:#2A3039;border-radius:4px;border:0}
+html.j22pgMix body #jx#jx .cs .fz input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:12px;margin-left:-13px;border-radius:4px;background:linear-gradient(#3A414C,#2A3039);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15),0 2px 6px rgba(0,0,0,.6);border-top:0}
+html.j22pgMix body #jx#jx .cs .fz input[type=range]::-moz-range-track{width:4px;background:#2A3039;border-radius:4px}
+html.j22pgMix body #jx#jx .cs .fz input[type=range]::-moz-range-thumb{width:30px;height:12px;border-radius:4px;background:#2A3039;border:1px solid rgba(255,255,255,.2)}
+html.j22pgMix body #jx#jx .cs .fz canvas.vu{width:6px!important;height:auto!important;align-self:stretch}
+/* Master : 3 cases M / S / I */
+#j22Lufs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+#j22Lufs div{background:#0B0D10;border-radius:8px;padding:5px 0;text-align:center}
+#j22Lufs small{display:block;font-size:9px;color:#6B7280;letter-spacing:.06em}
+#j22Lufs b{font-size:13px;font-weight:600;color:#ECEEF1;font-variant-numeric:tabular-nums}
+html.j22pgMix body #jx#jx .cs.mst #cxLufs{display:none!important}
+/* Masters : le panneau de droite reste visible en entier, même sur un petit écran */
+html.j22pgMs #j22Ms .ms-side{min-height:0!important;max-height:calc(100vh - 150px);overflow-y:auto;position:sticky!important;top:0!important}
+html.j22pgMs #j22Ms .ms-side .ms-go{margin-top:8px!important}
+html.j22pgMs #j22Ms .ms-spec{height:80px}
+@media (max-height:820px){html.j22pgMs #j22Ms .ms-side .ms-n:not(.ms-msg){display:none}html.j22pgMs #j22Ms .ms-big b{font-size:18px}html.j22pgMs #j22Ms .ms-spec{height:60px}}
 </style>
 <script id="j22Icones">
 /* JACK 22 v10.22 — ICÔNES JACK22 : les émojis et pictos écrits devant les libellés sont affichés comme icônes au trait fin
@@ -5533,6 +5553,17 @@ html body #jx#jx .mm-s .n{font-size:9.5px!important;letter-spacing:0!important}
     const o = document.querySelector('#j22TpBtns .tp-o'), bar = document.getElementById('j112Bar'); if (o) o.classList.toggle('on', vis(bar));
   }
   __j22Every(tick, 400);
+})();
+
+/* Master du Mixer : loudness en 3 cases M / S / I comme la maquette */
+(function () {
+  __j22Every(() => {
+    const src = document.getElementById('cxLufs'); if (!src || !src.offsetParent && !document.documentElement.classList.contains('j22pgMix')) return;
+    let box = document.getElementById('j22Lufs');
+    if (!box || box.nextElementSibling !== src) { box?.remove(); box = document.createElement('div'); box.id = 'j22Lufs'; box.title = 'Loudness du master : M = instant, S = 3 secondes, I = tout le morceau (LUFS)'; box.innerHTML = '<div><small>M</small><b>—</b></div><div><small>S</small><b>—</b></div><div><small>I</small><b>—</b></div>'; src.before(box); }
+    const v = (src.querySelector('span')?.textContent || '').split('·').map(s => s.trim() || '—');
+    box.querySelectorAll('b').forEach((b, i) => { const t = v[i] || '—'; if (b.textContent !== t) b.textContent = t; });
+  }, 250);
 })();
 </script>
 </body></html>
@@ -12397,7 +12428,7 @@ html body.j93Workspace.c118Big #dockStage#dockStage.j108Notes>#roll#roll{flex:1 
     if (typeof audio === 'undefined' || !audio || !engine) return false;
     const E = engine; if (ctxSeen !== audio) { meters.clear(); master = null; ctxSeen = audio; }
     const nodes = E.productionNodes;
-    if (nodes) for (const [key, n] of nodes) { if (meters.has(key) || /^drums_bus_/.test(key)) continue; const an = audio.createAnalyser(); an.fftSize = 1024; n.duck.connect(an); meters.set(key, { an, buf: new Float32Array(an.fftSize), peak: 0, hold: 0, holdAt: 0, clip: false }); }
+    if (nodes) for (const [key0, n] of nodes) { const key = /^drums_bus_/.test(key0) ? 'drums' : key0; let m = meters.get(key); if (!m) { const an = audio.createAnalyser(); an.fftSize = 1024; m = { an, buf: new Float32Array(an.fftSize), peak: 0, hold: 0, holdAt: 0, clip: false, src: new Set() }; meters.set(key, m); } if (!m.src) m.src = new Set(); if (n.duck && !m.src.has(n.duck)) { try { n.duck.connect(m.an); m.src.add(n.duck); } catch (e) {} } }
     if (!master && masterGain) { const an = audio.createAnalyser(); an.fftSize = 2048; masterGain.connect(an); master = { an, buf: new Float32Array(an.fftSize), peak: 0, hold: 0, holdAt: 0, clip: false }; }
     return true;
   }
