@@ -5155,6 +5155,7 @@ html body #jx#jx#jx .pr-top .j143w:hover{background:rgba(61,220,151,.22)!importa
 html body #jx#jx#jx .pr-top .j143w.on{background:#3DDC97!important;color:#0B0D10!important;box-shadow:0 0 14px rgba(61,220,151,.45)!important}
 html body #jx#jx#jx .pr-top .j143w .j22i, html body #jx#jx#jx .pr-top .j143w .j22i0{display:none!important}
 html body #jx#jx#jx .pr-top .j143d.on{height:32px!important;border-radius:9px!important}
+.j22quiet{display:none!important;visibility:hidden!important}
 </style>
 <script id="j22Icones">
 /* JACK 22 v10.22 — ICÔNES JACK22 : les émojis et pictos écrits devant les libellés sont affichés comme icônes au trait fin
@@ -5879,14 +5880,14 @@ html body #jx#jx#jx .pr-top .j143d.on{height:32px!important;border-radius:9px!im
 /* Version visible + mise à jour automatique : on voit toujours quelle version tourne, et si une plus récente est en ligne,
    un bandeau propose de recharger (rien n'est perdu : la session est gardée). */
 (function () {
-  const BUILD = '05/12 23h59';
+  const BUILD = '06/12 00h02';
   window.JACK22_BUILD = BUILD;
   __j22Every(() => { const pj = document.querySelector('#jx .jx-logo .jx-word') || document.querySelector('#jx .jx-proj'); if (!pj || pj.querySelector('.j22bd')) return; const s = document.createElement('small'); s.className = 'j22bd'; s.textContent = 'mise à jour du ' + BUILD; s.title = 'Date de cette version de JACK 22'; pj.append(s); }, 1000);
   if (!/^https?:/.test(location.protocol)) return;
   let shown = false;
   async function check() { if (shown || document.hidden) return; try {
     const r = await fetch(location.pathname + '?maj=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const t = await r.text();
-    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '05/12 23h59') return;
+    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '06/12 00h02') return;
     shown = true; const b = document.createElement('div'); b.id = 'j22Maj';
     b.innerHTML = '<span>Nouvelle version de JACK 22 en ligne (' + m[1] + ').</span><button type="button">Recharger</button><button type="button" class="x" title="Plus tard">✕</button>';
     b.querySelector('button').onclick = () => { try { window.Jack22Vision8?.remember?.(); } catch (e) {} location.replace(location.pathname + '?v=' + encodeURIComponent(m[1])); };
@@ -6086,6 +6087,16 @@ html body #jx#jx#jx .pr-top .j143d.on{height:32px!important;border-radius:9px!im
     s.value = k; s.dispatchEvent(new Event('change', { bubbles: true })); if (last !== k) { last = k; const open = !!document.getElementById('j158')?.getClientRects().length;
       try { window.JACK22_BAR112.toast('Clavier : ' + opt.text.replace(/^[^\p{L}\d]+/u, '') + (open ? '' : ' — ouvre le Clavier (bouton Clavier ou touche ²) pour le jouer.'), 3500); } catch (x) {} } }
   __j22Every(hook, 500);
+})();
+
+/* Pas de bulles qui expliquent ce que tu viens de faire : on ne garde que les messages utiles
+   (erreur, impossible, il manque quelque chose, à faire d'abord…). L'aide reste dans le menu Aide. */
+(function () {
+  const KEEP = /impossible|erreur|échec|echec|attention|aucun|introuvable|refus|bloqu|d[’']abord|manque|silencieux|ne peut|n[’']a pas|n[’']est pas|pas encore|fin du pattern|plein|interdit|micro|autoris|annul|perdu|trop (long|court|grand|fort)|max|choisis d|sélectionne d|ouvre d|limite/i;
+  const isToast = e => e && e.nodeType === 1 && (/toast/i.test(e.id || '') || /(^|\s)[\w-]*toast[\w-]*(\s|$)/i.test(typeof e.className === 'string' ? e.className : ''));
+  function check(e) { if (!isToast(e)) return; const t = (e.textContent || '').trim(); const keep = !t || KEEP.test(t); e.classList.toggle('j22quiet', !keep); }
+  new MutationObserver(ms => { for (const m of ms) { let n = m.target; if (n.nodeType === 3) n = n.parentElement; for (let x = n, i = 0; x && i < 4; x = x.parentElement, i++) if (isToast(x)) { check(x); break; } m.addedNodes.forEach(a => { if (a.nodeType === 1) { check(a); a.querySelectorAll && a.querySelectorAll('[id*=oast],[class*=oast]').forEach(check); } }); } })
+    .observe(document.body, { subtree: true, childList: true, characterData: true });
 })();
 </script>
 </body></html>
