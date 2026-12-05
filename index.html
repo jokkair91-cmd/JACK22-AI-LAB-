@@ -4857,6 +4857,12 @@ html.j22pgMs #j22Ms .ms-side{min-height:0!important;max-height:calc(100vh - 150p
 html.j22pgMs #j22Ms .ms-side .ms-go{margin-top:8px!important}
 html.j22pgMs #j22Ms .ms-spec{height:80px}
 @media (max-height:820px){html.j22pgMs #j22Ms .ms-side .ms-n:not(.ms-msg){display:none}html.j22pgMs #j22Ms .ms-big b{font-size:18px}html.j22pgMs #j22Ms .ms-spec{height:60px}}
+html.j22pgMix body #jx#jx .cx-st>.cs>*:not(.fz){flex:0 0 auto!important}
+html.j22pgMix body #jx#jx .cs .ins{max-height:none!important;overflow:visible!important}
+html.j22pgMix body #jx#jx .cs .ins>*{flex:0 0 auto!important}
+html.j22pgMix body #jx#jx .cs .kr .e-k svg{width:30px!important;height:30px!important}
+html.j22pgMix body #jx#jx .cs .ins button:not(.emp){height:26px!important;min-height:26px!important}
+html.j22pgMix body #jx#jx .cs:not(.mst) .ins{min-height:184px!important}
 </style>
 <script id="j22Icones">
 /* JACK 22 v10.22 — ICÔNES JACK22 : les émojis et pictos écrits devant les libellés sont affichés comme icônes au trait fin
@@ -5564,6 +5570,18 @@ html.j22pgMs #j22Ms .ms-spec{height:80px}
     const v = (src.querySelector('span')?.textContent || '').split('·').map(s => s.trim() || '—');
     box.querySelectorAll('b').forEach((b, i) => { const t = v[i] || '—'; if (b.textContent !== t) b.textContent = t; });
   }, 250);
+})();
+
+/* Effets par défaut : un projet tout neuf (aucun effet nulle part) reçoit le modèle de mix « Trap », une seule fois.
+   Ctrl+Z l'enlève ; un projet qui a déjà des effets n'est jamais touché. */
+(function () {
+  let ST = null, tries = 0;
+  const go = () => { const J = window.JACK22?.project, T = window.JACK22_MIXTPL; if (!J || !T) return;
+    if (!ST) { try { ST = J.store('fx1022', () => ({ done: false }), v => ({ done: !!(v && v.done) })); } catch (e) { return; } }
+    if (ST.data.done) return; const n = T.count(); if (n < 0) return;
+    if (n === 0) { try { T.apply('Trap', true); } catch (e) { return; } }
+    ST.data = { done: true }; };
+  const t = setInterval(() => { try { go(); } catch (e) {} if (++tries > 30) clearInterval(t); }, 500);
 })();
 </script>
 </body></html>
@@ -17915,13 +17933,16 @@ registerProcessor('j22-tune-live', J22TuneLive);`;
     'R&B': { drums: [P('jtape', { chaleur: 30, ton: 11000, wow: 5, mix: 60 })], bass: [P('j808', { grave: 3, harmo: 25, freq: 65 })], melody: [P('jtape', { chaleur: 35, ton: 9000, wow: 15, mix: 60 }), P('jhall', { decay: 3.5, predelay: 40, mix: 25 })], voices: [P('jhpf', { freq: 85 }), P('jdeess', { freq: 6200, seuil: -28 }), P('comp', { threshold: -18, ratio: 3, attack: 10, release: 160, makeup: 3 }), P('jexciter', { air: 35, brillance: 3 }), P('jhall', { decay: 2.6, predelay: 45, mix: 18 })], duck: {}, limit: { on: true, ceiling: -1, drive: 2 } },
     'Boom bap': { drums: [P('jtape', { chaleur: 50, ton: 8000, wow: 10, mix: 80 }), P('jpunch', { attaque: 45, seuil: -20 })], bass: [P('jtape', { chaleur: 40, ton: 6000, wow: 5, mix: 70 })], melody: [P('jlofi', { bits: 10, ton: 7000, mix: 35 }), P('jvinyl', { craque: 25, ton: 7000, mix: 100 })], voices: [P('jhpf', { freq: 100 }), P('comp', { threshold: -16, ratio: 4, attack: 5, release: 120, makeup: 4 }), P('jroom', { decay: .7, mix: 12 })], duck: {}, limit: { on: true, ceiling: -1, drive: 3 } }
   };
-  function applyTemplate(name) {
-    const T = TEMPLATES[name]; if (!T) return; if (!confirm('Modèle « ' + name + ' » : il remplace les effets de Batterie, 808 / Basse, Mélodie et Voix, règle le sidechain et le limiteur du master. Tu peux tout retoucher ensuite, et Annuler revient en arrière. Continuer ?')) return;
+  function applyTemplate(name, quiet) {
+    const T = TEMPLATES[name]; if (!T) return; if (!quiet && !confirm('Modèle « ' + name + ' » : il remplace les effets de Batterie, 808 / Basse, Mélodie et Voix, règle le sidechain et le limiteur du master. Tu peux tout retoucher ensuite, et Annuler revient en arrière. Continuer ?')) return;
     M.apply(x => { for (const k of ['drums', 'bass', 'melody', 'voices']) if (T[k]) x.rack100.chains[k] = T[k].map(({ t, p }) => { const e = R().effect(t, M.newId(t)); Object.assign(e.params, p); return e; });
+      if (T.melody) for (const tr of song.tracks) if (/^inst_/.test(tr.key || '')) x.rack100.chains[tr.key] = T.melody.map(({ t, p }) => { const e = R().effect(t, M.newId(t)); Object.assign(e.params, p); return e; });
+      if (T.voices) x.rack100.chains.imports = T.voices.slice(0, 3).map(({ t, p }) => { const e = R().effect(t, M.newId(t)); Object.assign(e.params, p); return e; });
       for (const k of ['bass', 'melody']) { x.production97.mix[k] = { ...(x.production97.mix[k] || M.DEF()), duck: (T.duck && T.duck[k]) || 0 }; } });
     try { if (T.limit && window.JACK22_PACKS) JACK22_PACKS.setLimit({ ...JACK22_PACKS.limit, ...T.limit }); } catch (e) {}
-    st.sig = ''; toast('Modèle « ' + name + ' » posé : écoute, puis ajuste piste par piste.', 4500);
+    st.sig = ''; if (!quiet) toast('Modèle « ' + name + ' » posé : écoute, puis ajuste piste par piste.', 4500);
   }
+  window.JACK22_MIXTPL = { apply: applyTemplate, names: Object.keys(TEMPLATES), count: () => { try { return Object.values(cap().rack100.chains || {}).reduce((n, c) => n + (Array.isArray(c) ? c.length : 0), 0); } catch (e) { return -1; } } };
 
   // ---------- dessin des vumètres et analyseurs ----------
   function drawVU(c, d, hold, stereoPeak) {
