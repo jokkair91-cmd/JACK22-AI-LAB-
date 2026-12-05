@@ -4875,11 +4875,10 @@ html body #jx#jx .jx-proj .j22bd{display:block;font-size:9.5px;color:#6B7280;fon
  html body #jx#jx .jx-hd .jx-sp button{padding:0 10px!important}
  html body #jx#jx .jx-hd .jx-hr{gap:6px!important;min-width:0}
  html body #jx#jx .jx-hd .jx-hr button{padding:0 10px!important}
- html body #jx#jx .jx-hd .jx-word small, html body #jx#jx .jx-hd .jx-logo .jx-word>:last-child{display:none!important}
+ html body #jx#jx .jx-hd .jx-word>:not(.j22bd):not(:first-child){display:none!important}
 }
 @media (max-width:1560px){
- html body #jx#jx .jx-hd .jx-proj>:not(.j22bd){display:none!important}
- html body #jx#jx .jx-hd .jx-proj{min-width:0!important;padding:0!important}
+ html body #jx#jx .jx-hd .jx-proj{display:none!important}
  html body #jx#jx .jx-hd #j22Clear span,html body #jx#jx .jx-hd #j22Load span{display:none}
 }
 /* Mixer compact : sur un écran pas très haut (portable), le fader garde toujours de la place */
@@ -4900,6 +4899,56 @@ html.j22pgMix body #jx#jx .cx-st{padding:10px 14px!important}
  html.j22pgMix body #jx#jx #j22MxBar{padding:4px 14px}
  html.j22pgMix body #jx#jx #j22Lufs{margin-bottom:6px}
 }
+/* ===== Panneau Studio : barre latérale colorée + contenu propre ===== */
+html body #j142.on{position:fixed!important;left:50%!important;top:64px!important;right:auto!important;bottom:auto!important;transform:translateX(-50%)!important;width:min(1180px,94vw)!important;height:min(780px,calc(100vh - 84px))!important;max-height:none!important;display:grid!important;grid-template-columns:210px minmax(0,1fr);grid-template-rows:minmax(0,1fr);padding:0!important;border-radius:18px!important;background:#0F1216!important;border:0!important;box-shadow:0 30px 80px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.07)!important;overflow:hidden!important;z-index:2600!important;font-family:"Inter J22",Inter,sans-serif!important}
+html body #j142>header{grid-column:1;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:18px 12px!important;background:#0B0D10!important;border-right:1px solid rgba(255,255,255,.06)!important;border-bottom:0!important;overflow-y:auto;position:static!important;height:auto!important}
+html body #j142>header>b{display:flex!important;align-items:center;gap:8px;font-size:17px!important;font-weight:700!important;letter-spacing:-.01em!important;color:#ECEEF1!important;background:none!important;padding:0 8px 16px!important;text-transform:none!important}
+html body #j142>header>b .j22i{color:#7AA2FF}
+html body #j142>header nav{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;gap:2px!important;margin:0!important}
+html body #j142>header nav button{--tc:#7AA2FF;height:36px!important;min-height:36px!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;padding:0 10px!important;border-radius:9px!important;background:transparent!important;border:0!important;box-shadow:none!important;color:#A2A9B4!important;font-size:13px!important;font-weight:500!important;text-align:left!important;white-space:nowrap!important;line-height:1!important;width:100%}
+html body #j142>header nav button .j22i{width:26px;height:26px;border-radius:7px;display:inline-grid!important;place-items:center;background:color-mix(in srgb,var(--tc) 14%,transparent);color:var(--tc);flex:0 0 auto}
+html body #j142>header nav button .j22i svg{width:15px;height:15px}
+html body #j142>header nav button:hover{background:#151920!important;color:#ECEEF1!important}
+html body #j142>header nav button.on{background:color-mix(in srgb,var(--tc) 13%,#12151A)!important;color:#ECEEF1!important;box-shadow:inset 3px 0 0 var(--tc)!important;font-weight:600!important}
+html body #j142>header nav button.on .j22i{background:var(--tc);color:#0B0D10}
+html body #j142 nav button:is(:nth-child(1),:nth-child(2),:nth-child(5),:nth-child(14),:nth-child(15),:nth-child(16)){--tc:#7AA2FF}
+html body #j142 nav button:is(:nth-child(3),:nth-child(4),:nth-child(8)){--tc:#3DDC97}
+html body #j142 nav button:is(:nth-child(9),:nth-child(10),:nth-child(11),:nth-child(13)){--tc:#FF7AB6}
+html body #j142 nav button:is(:nth-child(6),:nth-child(7),:nth-child(12)){--tc:#F5B94A}
+html body #j142 nav button:nth-child(5){margin-top:12px!important}
+html body #j142 nav button:nth-child(9){margin-top:12px!important}
+html body #j142>header>button.x{position:absolute!important;top:14px!important;right:14px!important;width:34px!important;height:34px!important;border-radius:9px!important;background:#181C22!important;border:0!important;color:#A2A9B4!important;z-index:2;display:grid!important;place-items:center;padding:0!important}
+html body #j142>section{grid-column:2;overflow-y:auto!important;padding:22px 26px 26px!important;color:#ECEEF1;font-size:13px;max-height:none!important;height:auto!important}
+html body #j142>section .hint{color:#A2A9B4!important;font-size:13px!important;line-height:1.45;margin:0 50px 16px 0!important;background:none!important;border:0!important;padding:0!important}
+html body #j142>section .row{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px!important;margin:0 0 12px!important}
+html body #j142>section .row>b{font-size:12px;color:#6B7280;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-right:2px}
+html body #j142>section button{height:34px!important;padding:0 14px!important;border-radius:9px!important;background:#181C22!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)!important;color:#ECEEF1!important;font:500 13px "Inter J22",Inter,sans-serif!important;display:inline-flex!important;align-items:center;gap:7px;cursor:pointer;line-height:1!important}
+html body #j142>section button:hover{background:#1F242C!important}
+html body #j142>section button.go{background:#3DDC97!important;color:#0B0D10!important;box-shadow:none!important;font-weight:600!important}
+html body #j142>section button.red{background:rgba(255,59,78,.12)!important;color:#FF6B7A!important;box-shadow:none!important}
+html body #j142>section button.on{background:#7AA2FF!important;color:#0B0D10!important;box-shadow:none!important}
+html body #j142>section select,html body #j142>section input[type=text],html body #j142>section input[type=number]{height:34px!important;border-radius:9px!important;background:#12151A!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)!important;color:#ECEEF1!important;padding:0 10px!important;font:500 13px "Inter J22",Inter,sans-serif!important}
+html body #j142>section label{display:inline-flex;align-items:center;gap:8px;color:#A2A9B4;font-size:13px}
+html body #j142>section input[type=file]{color:#6B7280;font-size:12px;max-width:260px}
+html body #j142>section input[type=file]::file-selector-button{height:32px;border:0;border-radius:8px;background:#181C22;color:#ECEEF1;padding:0 12px;margin-right:8px;font:500 12.5px "Inter J22",Inter,sans-serif;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);cursor:pointer}
+html body #j142>section .grp{font:600 11px "Inter J22",Inter,sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase;color:#FF7AB6!important;margin:18px 0 8px!important}
+html body #j142>section .pre{display:flex!important;flex-wrap:wrap;gap:6px!important;margin-bottom:18px}
+html body #j142>section .pre button{height:30px!important;padding:0 13px!important;border-radius:20px!important;background:#151920!important;color:#C9CED6!important;font-size:12.5px!important}
+html body #j142>section .pre button:hover,html body #j142>section .pre button.on{background:#FF7AB6!important;color:#0B0D10!important;box-shadow:none!important}
+html body #j142>section .fx{background:#12151A!important;border:0!important;border-radius:12px!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)!important;margin:0 0 8px!important;padding:0!important;overflow:hidden}
+html body #j142>section .fx .hd{display:flex!important;align-items:center;gap:6px;padding:8px 10px 8px 12px!important;background:none!important;border:0!important}
+html body #j142>section .fx .hd>span{width:24px;height:24px;border-radius:7px;display:inline-grid;place-items:center;background:rgba(255,122,182,.15);color:#FF7AB6;font-weight:700;font-size:12px;flex:0 0 auto}
+html body #j142>section .fx .hd>b{flex:1;font-size:13.5px;font-weight:600;color:#ECEEF1;margin-left:4px}
+html body #j142>section .fx .hd button{height:30px!important;min-width:30px;padding:0 9px!important;border-radius:8px!important;font-size:12px!important}
+html body #j142>section .fx .hd button.go{background:rgba(61,220,151,.15)!important;color:#3DDC97!important;font-weight:700!important;letter-spacing:.04em}
+html body #j142>section .fx .hd button:not(.go):not(.red){color:#A2A9B4!important}
+html body #j142>section .fx .pr{padding:4px 14px 12px 46px!important;display:grid!important;grid-template-columns:auto 1fr 52px;gap:6px 10px;align-items:center;color:#A2A9B4;font-size:12px}
+html body #j142>section .fx .pr[style*="display: none"]{display:none!important}
+html body #j142>section .fx .pr em{font-style:normal;color:#ECEEF1;font-variant-numeric:tabular-nums;text-align:right}
+html body #j142>section input[type=range]{accent-color:#FF7AB6}
+@media (max-width:900px){html body #j142.on{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}html body #j142>header nav{flex-direction:row!important;flex-wrap:wrap!important}html body #j142>header nav button{width:auto}}
+
+html body #jx#jx .jx-logo .jx-word .j22bd{display:block!important;font-size:9.5px!important;color:#6B7280!important;font-weight:500!important;letter-spacing:0!important;text-align:left!important;margin-top:1px;white-space:nowrap;font-family:"Inter J22",Inter,sans-serif!important;text-transform:none!important}
 </style>
 <script id="j22Icones">
 /* JACK 22 v10.22 — ICÔNES JACK22 : les émojis et pictos écrits devant les libellés sont affichés comme icônes au trait fin
@@ -4965,7 +5014,7 @@ html.j22pgMix body #jx#jx .cx-st{padding:10px 14px!important}
     link: P('<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>'),
     eq: P('<path d="M4 18V12M4 8V6M12 18v-4M12 10V6M20 18v-2M20 12V6"/><path d="M2 12h4M10 10h4M18 12h4"/>')
   };
-  const MAP = { '🎧': 'hp', '✂': 'cut', '⧉': 'dup', '🗑': 'trash', '＋': 'plus', '▶': 'play', '■': 'stop', '●': 'rec', '🎙': 'mic', '🎤': 'mic', '⭐': 'star', '★': 'star', '☆': 'star', '✎': 'pen', '✍': 'pen', '🔁': 'loop', '⟲': 'undo', '↺': 'undo', '👑': 'master', '🧰': 'tools', '🛠': 'tools', '🔒': 'lock', '🎚': 'mix', '🎛': 'mix', '❄': 'snow', '🎼': 'note', '🎵': 'note', '🎶': 'note', '🎹': 'kb', '⚑': 'flag', '🔇': 'mute', '🔊': 'speaker', '📱': 'phone', '📞': 'phone', '🎞': 'film', '🎯': 'target', '⇩': 'down', '💾': 'save', '📸': 'cam', '🩺': 'pulse', '📘': 'book', '✨': 'spark', '✦': 'spark', '📈': 'auto', '🧱': 'blocks', '⤢': 'expand', '⤡': 'expand', '↕': 'updown', '✓': 'check', '✔': 'check', '✕': 'close', '⚠': 'warn', '📋': 'clip', '🎸': 'guitar', '🥁': 'drum', '💻': 'laptop', '🚗': 'car', '⏭': 'next', '📏': 'ruler', '⚡': 'bolt', '◐': 'half', '🔍': 'zoom', '⏻': 'power', '📂': 'folder', '📁': 'folder', '🗄': 'vault', '🤖': 'ai', '🎚️': 'mix', '♯': 'note', '⏮': 'undo', '🔀': 'loop', '⇆': 'loop', '🔗': 'link', '⤨': 'loop', '🎚': 'mix', '🎬': 'film', '📺': 'film' };
+  const MAP = { '🎧': 'hp', '✂': 'cut', '⧉': 'dup', '🗑': 'trash', '＋': 'plus', '▶': 'play', '■': 'stop', '●': 'rec', '🎙': 'mic', '🎤': 'mic', '⭐': 'star', '★': 'star', '☆': 'star', '✎': 'pen', '✍': 'pen', '🔁': 'loop', '⟲': 'undo', '↺': 'undo', '👑': 'master', '🧰': 'tools', '🛠': 'tools', '🔒': 'lock', '🎚': 'mix', '🎛': 'mix', '❄': 'snow', '🎼': 'note', '🎵': 'note', '🎶': 'note', '🎹': 'kb', '⚑': 'flag', '🔇': 'mute', '🔊': 'speaker', '📱': 'phone', '📞': 'phone', '🎞': 'film', '🎯': 'target', '⇩': 'down', '💾': 'save', '📸': 'cam', '🩺': 'pulse', '📘': 'book', '✨': 'spark', '✦': 'spark', '📈': 'auto', '🧱': 'blocks', '⤢': 'expand', '⤡': 'expand', '↕': 'updown', '✓': 'check', '✔': 'check', '✕': 'close', '⚠': 'warn', '📋': 'clip', '🎸': 'guitar', '🥁': 'drum', '💻': 'laptop', '🚗': 'car', '⏭': 'next', '📏': 'ruler', '⚡': 'bolt', '◐': 'half', '🔍': 'zoom', '⏻': 'power', '📂': 'folder', '📁': 'folder', '🗄': 'vault', '🤖': 'ai', '🎚️': 'mix', '♯': 'note', '⏮': 'undo', '🔀': 'loop', '⇆': 'loop', '🔗': 'link', '⤨': 'loop', '🎚': 'mix', '🎬': 'film', '📺': 'film', '🆚': 'half', '📚': 'book', '↗': 'expand', '📦': 'folder', '📥': 'down', '⚙': 'tools', '🗂': 'folder' };
   const isPic = c => c === '＋' || /\p{Extended_Pictographic}/u.test(c) || '▶◀■●★☆✓✔✕✗⚑✂⧉✎✍⟲↺⤢⤡↕⇩◐♯✦⏭⏮⏻⇆▲▼▸◂'.includes(c);
   const RE = /^(\s*)((?:[\p{Extended_Pictographic}＋▶■●★☆✓✔✕⚑✂⧉✎✍⟲↺⤢⤡↕⇩◐♯✦⏭⏮⏻⇆](?:️|‍[\p{Extended_Pictographic}])*)+)(\s+)(?=\S)/u;
   const ONLY = /^(\s*)((?:[\p{Extended_Pictographic}＋▶■●★☆✓✔✕⚑✂⧉✎✍⟲↺⤢⤡↕⇩◐♯✦⏭⏮⏻⇆](?:\uFE0F|\u200D[\p{Extended_Pictographic}])*)+)(\s*)$/u;
@@ -5624,14 +5673,14 @@ html.j22pgMix body #jx#jx .cx-st{padding:10px 14px!important}
 /* Version visible + mise à jour automatique : on voit toujours quelle version tourne, et si une plus récente est en ligne,
    un bandeau propose de recharger (rien n'est perdu : la session est gardée). */
 (function () {
-  const BUILD = '05/12 19h37';
+  const BUILD = '05/12 19h44';
   window.JACK22_BUILD = BUILD;
-  __j22Every(() => { const pj = document.querySelector('#jx .jx-proj'); if (!pj || pj.querySelector('.j22bd')) return; const s = document.createElement('small'); s.className = 'j22bd'; s.textContent = 'mise à jour du ' + BUILD; s.title = 'Date de cette version de JACK 22'; pj.append(s); }, 1000);
+  __j22Every(() => { const pj = document.querySelector('#jx .jx-logo .jx-word') || document.querySelector('#jx .jx-proj'); if (!pj || pj.querySelector('.j22bd')) return; const s = document.createElement('small'); s.className = 'j22bd'; s.textContent = 'mise à jour du ' + BUILD; s.title = 'Date de cette version de JACK 22'; pj.append(s); }, 1000);
   if (!/^https?:/.test(location.protocol)) return;
   let shown = false;
   async function check() { if (shown || document.hidden) return; try {
     const r = await fetch(location.pathname + '?maj=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const t = await r.text();
-    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '05/12 19h37') return;
+    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '05/12 19h44') return;
     shown = true; const b = document.createElement('div'); b.id = 'j22Maj';
     b.innerHTML = '<span>Nouvelle version de JACK 22 en ligne (' + m[1] + ').</span><button type="button">Recharger</button><button type="button" class="x" title="Plus tard">✕</button>';
     b.querySelector('button').onclick = () => { try { window.Jack22Vision8?.remember?.(); } catch (e) {} location.replace(location.pathname + '?v=' + encodeURIComponent(m[1])); };
