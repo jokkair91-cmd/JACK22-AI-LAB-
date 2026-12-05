@@ -2285,6 +2285,7 @@ function noteOn(source, idx) {
   if (held.has(source)) noteOff(source);          // sécurité : une source = une note
   initAudio();
   const v = engine.startVoice(source, presetKey, octave, idx, audio.currentTime + START_LEAD);
+  if (v && v.idx === undefined) v.idx = idx;     // v10.22 : les sons calculés (orgue, guitares…) n'avaient pas d'idx : la note restait bloquée au relâchement
   held.set(source, v); press(idx, 1);
   recNoteOn(source, idx);                          // enregistreur
   return v;
@@ -2293,9 +2294,9 @@ function noteOn(source, idx) {
 function noteOff(source) {
   const v = held.get(source);
   if (!v) return;
-  held.delete(source); press(v.idx, -1);
-  recNoteOff(source);                              // enregistreur
-  engine.releaseVoice(v);
+  held.delete(source);
+  try { press(v.idx, -1); recNoteOff(source); }      // enregistreur
+  finally { engine.releaseVoice(v); }              // v10.22 : la note est toujours coupée, même si l'affichage échoue
 }
 function releaseAllHeld() { ptrNote.clear(); [...held.keys()].forEach(noteOff); }   // relâche tout (fenêtre perdue, etc.)
 function panic() {                                                                  // bouton "Couper les notes"
