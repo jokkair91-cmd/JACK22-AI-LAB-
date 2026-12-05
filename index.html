@@ -4949,6 +4949,23 @@ html body #j142>section input[type=range]{accent-color:#FF7AB6}
 @media (max-width:900px){html body #j142.on{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}html body #j142>header nav{flex-direction:row!important;flex-wrap:wrap!important}html body #j142>header nav button{width:auto}}
 
 html body #jx#jx .jx-logo .jx-word .j22bd{display:block!important;font-size:9.5px!important;color:#6B7280!important;font-weight:500!important;letter-spacing:0!important;text-align:left!important;margin-top:1px;white-space:nowrap;font-family:"Inter J22",Inter,sans-serif!important;text-transform:none!important}
+/* poignée de taille des fenêtres flottantes */
+.j22rz{position:fixed!important;width:18px;height:18px;cursor:nwse-resize;z-index:2147483000;border-radius:0 0 10px 0;background:linear-gradient(135deg,transparent 0 50%,rgba(236,238,241,.35) 50% 56%,transparent 56% 66%,rgba(236,238,241,.35) 66% 72%,transparent 72% 82%,rgba(236,238,241,.35) 82% 88%,transparent 88%)}
+.j22rz:hover{background-color:rgba(122,162,255,.15)}
+html body #jx#jx .px.j141open>.j112Bar{resize:none!important;max-width:var(--j22mw,min(1200px,80vw))!important;max-height:var(--j22mh,min(60vh,520px))!important;min-width:360px!important}
+/* clavier : taille réglable et réductible */
+html body #j158.on{width:var(--kw,auto)!important;height:var(--kh,auto)!important;max-width:calc(100vw - 16px)!important;overflow:hidden!important}
+html body #j158.on .kb{flex:0 0 100%;min-height:0}
+html body #j158.on .kb>*{min-width:0!important}
+html body #j158.on .kb>* > *{min-width:0!important;flex:1 1 0!important;width:auto!important}
+html body #j158 .j22kmin{height:36px;padding:0 14px;border-radius:9px;border:0;background:#181C22;color:#ECEEF1;font:500 13px "Inter J22",Inter,sans-serif;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);cursor:pointer}
+html body #j158.j22min{height:auto!important}
+html body #j158.j22min .kb,html body #j158.j22min .j22vol,html body #j158.j22min .j22met,html body #j158.j22min .j22rec,html body #j158.j22min select,html body #j158.j22min>span:not(.j22grip),html body #j158.j22min>button:not(.j22kmin):not(:last-of-type){display:none!important}
+html body #j158.on.j22sized:not(.j22min) .kb{min-height:36px;grid-template-rows:1fr 1fr!important}
+html body #j158.on.j22sized .kb>*{height:auto!important;min-height:0!important}
+html body #j158.on.j22sized .kb>*>*{height:100%!important;min-height:0!important}
+html body #j158.on:not(.j22sized){height:auto!important}
+html body #j158.on.j22min{width:auto!important}
 </style>
 <script id="j22Icones">
 /* JACK 22 v10.22 — ICÔNES JACK22 : les émojis et pictos écrits devant les libellés sont affichés comme icônes au trait fin
@@ -5673,20 +5690,74 @@ html body #jx#jx .jx-logo .jx-word .j22bd{display:block!important;font-size:9.5p
 /* Version visible + mise à jour automatique : on voit toujours quelle version tourne, et si une plus récente est en ligne,
    un bandeau propose de recharger (rien n'est perdu : la session est gardée). */
 (function () {
-  const BUILD = '05/12 19h44';
+  const BUILD = '05/12 19h52';
   window.JACK22_BUILD = BUILD;
   __j22Every(() => { const pj = document.querySelector('#jx .jx-logo .jx-word') || document.querySelector('#jx .jx-proj'); if (!pj || pj.querySelector('.j22bd')) return; const s = document.createElement('small'); s.className = 'j22bd'; s.textContent = 'mise à jour du ' + BUILD; s.title = 'Date de cette version de JACK 22'; pj.append(s); }, 1000);
   if (!/^https?:/.test(location.protocol)) return;
   let shown = false;
   async function check() { if (shown || document.hidden) return; try {
     const r = await fetch(location.pathname + '?maj=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const t = await r.text();
-    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '05/12 19h44') return;
+    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '05/12 19h52') return;
     shown = true; const b = document.createElement('div'); b.id = 'j22Maj';
     b.innerHTML = '<span>Nouvelle version de JACK 22 en ligne (' + m[1] + ').</span><button type="button">Recharger</button><button type="button" class="x" title="Plus tard">✕</button>';
     b.querySelector('button').onclick = () => { try { window.Jack22Vision8?.remember?.(); } catch (e) {} location.replace(location.pathname + '?v=' + encodeURIComponent(m[1])); };
     b.querySelector('.x').onclick = () => b.remove(); document.body.append(b);
   } catch (e) {} }
   setTimeout(check, 4000); setInterval(check, 90000); addEventListener('focus', check);
+})();
+
+/* Fenêtres flottantes (Outils et Clavier) : poignée de taille en bas à droite.
+   La taille d'ouverture est la taille maximum ; on peut la réduire, et « Réduire » ne garde que la barre de titre. */
+(function () {
+  const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
+  const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const grips = new Map();
+  function grip(box, key, min, maxOf, apply) {
+    let g = grips.get(box);
+    if (!g) { g = document.createElement('span'); g.className = 'j22rz'; g.dataset.for = box.id; g.title = 'Glisser pour changer la taille (la taille d’ouverture est le maximum)'; document.body.append(g); grips.set(box, g); let d = null;
+      g.addEventListener('pointerdown', e => { if (e.button !== 0) return; e.preventDefault(); e.stopPropagation(); const r = box.getBoundingClientRect(); d = { x: e.clientX, y: e.clientY, w: r.width, h: r.height, max: maxOf() }; try { g.setPointerCapture(e.pointerId); } catch (x) {} box.classList.add('j22sizing'); });
+      g.addEventListener('pointermove', e => { if (!d) return; const w = clamp(d.w + e.clientX - d.x, min[0], d.max[0]), h = clamp(d.h + e.clientY - d.y, min[1], Math.max(d.max[1], min[1])); apply(w, h); place(); });
+      const end = () => { if (!d) return; d = null; box.classList.remove('j22sizing'); const r = box.getBoundingClientRect(); put(key, { ...get(key, {}), w: Math.round(r.width), h: Math.round(r.height) }); };
+      g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end); }
+    const place = () => { const r = box.getBoundingClientRect(), on = box.getClientRects().length && !box.classList.contains('j22min'); g.style.display = on ? '' : 'none'; if (on) { g.style.left = (r.right - 20) + 'px'; g.style.top = (r.bottom - 20) + 'px'; } };
+    place();
+  }
+  __j22Every(() => { for (const [box, g] of grips) { const on = box.isConnected && box.getClientRects().length && !box.classList.contains('j22min') && !(box.id === 'j112Bar' && !box.parentElement?.classList.contains('j141open')); if (!on) g.style.display = 'none'; else { const r = box.getBoundingClientRect(); g.style.display = ''; g.style.left = (r.right - 20) + 'px'; g.style.top = (r.bottom - 20) + 'px'; } } }, 100);
+  // ----- fenêtre Outils -----
+  let barMax = null;
+  function outils() {
+    const bar = document.getElementById('j112Bar'), px = document.querySelector('#jx .px'); if (!bar || !px || !px.classList.contains('j141open') || !bar.getClientRects().length) return;
+    if (!barMax) { // taille naturelle = maximum
+      const w0 = bar.style.getPropertyValue('--j22w'), h0 = bar.style.getPropertyValue('--j22h');
+      bar.style.setProperty('--j22w', Math.min(1200, innerWidth * .9) + 'px'); bar.style.removeProperty('--j22h');
+      const r = bar.getBoundingClientRect(); barMax = [Math.round(r.width), Math.min(Math.round(bar.scrollHeight + 4), Math.round(innerHeight * .8))];
+      if (w0) bar.style.setProperty('--j22w', w0); if (h0) bar.style.setProperty('--j22h', h0);
+      bar.style.setProperty('--j22mw', barMax[0] + 'px'); bar.style.setProperty('--j22mh', barMax[1] + 'px');
+    }
+    grip(bar, 'jack22.outils.win', [360, 90], () => barMax, (w, h) => { bar.style.setProperty('--j22w', w + 'px'); bar.style.setProperty('--j22h', h + 'px'); });
+  }
+  addEventListener('resize', () => { barMax = null; });
+  // les touches prennent la hauteur qui reste sous la barre de réglages (qui peut passer sur 2 lignes)
+  function fitKeys(k) { const kb = k.querySelector('.kb'); if (!kb || k.classList.contains('j22min')) return; k.classList.toggle('j22sized', !!k.style.getPropertyValue('--kh')); if (!k.style.getPropertyValue('--kh')) { kb.style.removeProperty('height'); return; }
+    kb.style.height = '0px'; const top = kb.getBoundingClientRect().top - k.getBoundingClientRect().top; let h = k.clientHeight - top - 12; if (h < 64) { k.style.setProperty('--kh', Math.ceil(top + 76) + 'px'); h = 64; } kb.style.height = h + 'px'; }
+  // ----- clavier -----
+  let kMax = null;
+  function clavier() {
+    const k = document.getElementById('j158'); if (!k || !k.getClientRects().length) return;
+    if (!k.querySelector(':scope > .j22kmin')) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'j22kmin'; b.title = 'Réduire / agrandir le clavier';
+      const sync = () => { b.textContent = k.classList.contains('j22min') ? 'Agrandir' : 'Réduire'; };
+      b.onclick = e => { e.stopPropagation(); k.classList.toggle('j22min'); put('jack22.clavier.taille', { ...get('jack22.clavier.taille', {}), min: k.classList.contains('j22min') }); sync(); };
+      const x = [...k.querySelectorAll(':scope > button')].pop(); k.insertBefore(b, x || null);
+      if (get('jack22.clavier.taille', {}).min) k.classList.add('j22min'); sync();
+      const s = get('jack22.clavier.taille', {}); if (s.w) k.style.setProperty('--kw', s.w + 'px'); if (s.h) k.style.setProperty('--kh', s.h + 'px');
+    }
+    if (!kMax) { const w0 = k.style.getPropertyValue('--kw'), h0 = k.style.getPropertyValue('--kh'); k.style.removeProperty('--kw'); k.style.removeProperty('--kh'); const kb0 = k.querySelector('.kb'); if (kb0) kb0.style.removeProperty('height'); const r = k.getBoundingClientRect(); kMax = [Math.round(r.width), Math.max(Math.round(r.height), 148)]; if (w0) k.style.setProperty('--kw', w0); if (h0) k.style.setProperty('--kh', h0); }
+    grip(k, 'jack22.clavier.taille', [460, 120], () => kMax, (w, h) => { k.style.setProperty('--kw', w + 'px'); k.style.setProperty('--kh', h + 'px'); fitKeys(k); });
+    fitKeys(k);
+  }
+  __j22Every(() => { try { outils(); } catch (e) {} try { clavier(); } catch (e) {} }, 400);
 })();
 </script>
 </body></html>
