@@ -5149,6 +5149,12 @@ html body #jx#jx #j22Pr .pr-ch button:first-child{background:rgba(122,162,255,.2
 #j22Pr .pr-n{color:#6B7280;font-size:12px;line-height:1.45;margin:0 0 4px}
 html body #j158 .kb i{cursor:pointer;user-select:none}
 html body #j158 .kb i:active{filter:brightness(1.4)}
+/* Piano Roll : le bouton « Écrire » bien visible (vert), plein quand il est allumé */
+html body #jx#jx#jx .pr-top .j143w{height:32px!important;padding:0 14px!important;border-radius:9px!important;background:rgba(61,220,151,.12)!important;color:#3DDC97!important;box-shadow:inset 0 0 0 1.5px #3DDC97!important;font:700 13px "Inter J22",Inter,sans-serif!important}
+html body #jx#jx#jx .pr-top .j143w:hover{background:rgba(61,220,151,.22)!important}
+html body #jx#jx#jx .pr-top .j143w.on{background:#3DDC97!important;color:#0B0D10!important;box-shadow:0 0 14px rgba(61,220,151,.45)!important}
+html body #jx#jx#jx .pr-top .j143w .j22i, html body #jx#jx#jx .pr-top .j143w .j22i0{display:none!important}
+html body #jx#jx#jx .pr-top .j143d.on{height:32px!important;border-radius:9px!important}
 </style>
 <script id="j22Icones">
 /* JACK 22 v10.22 — ICÔNES JACK22 : les émojis et pictos écrits devant les libellés sont affichés comme icônes au trait fin
@@ -5873,14 +5879,14 @@ html body #j158 .kb i:active{filter:brightness(1.4)}
 /* Version visible + mise à jour automatique : on voit toujours quelle version tourne, et si une plus récente est en ligne,
    un bandeau propose de recharger (rien n'est perdu : la session est gardée). */
 (function () {
-  const BUILD = '05/12 20h59';
+  const BUILD = '05/12 23h38';
   window.JACK22_BUILD = BUILD;
   __j22Every(() => { const pj = document.querySelector('#jx .jx-logo .jx-word') || document.querySelector('#jx .jx-proj'); if (!pj || pj.querySelector('.j22bd')) return; const s = document.createElement('small'); s.className = 'j22bd'; s.textContent = 'mise à jour du ' + BUILD; s.title = 'Date de cette version de JACK 22'; pj.append(s); }, 1000);
   if (!/^https?:/.test(location.protocol)) return;
   let shown = false;
   async function check() { if (shown || document.hidden) return; try {
     const r = await fetch(location.pathname + '?maj=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const t = await r.text();
-    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '05/12 20h59') return;
+    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '05/12 23h38') return;
     shown = true; const b = document.createElement('div'); b.id = 'j22Maj';
     b.innerHTML = '<span>Nouvelle version de JACK 22 en ligne (' + m[1] + ').</span><button type="button">Recharger</button><button type="button" class="x" title="Plus tard">✕</button>';
     b.querySelector('button').onclick = () => { try { window.Jack22Vision8?.remember?.(); } catch (e) {} location.replace(location.pathname + '?v=' + encodeURIComponent(m[1])); };
@@ -6047,6 +6053,24 @@ html body #j158 .kb i:active{filter:brightness(1.4)}
     e.preventDefault(); e.stopPropagation(); up(); down = c; try { window.__j22KeyHook(ev('keydown', c, e.shiftKey)); } catch (x) {} }, true);
   addEventListener('pointerup', up, true); addEventListener('pointercancel', up, true); addEventListener('blur', up);
 })();
+
+/* Textes : les dernières phrases réécrites (plus courtes et plus claires), remplacées à l'affichage, sans toucher au code */
+(function () {
+  const M = new Map([["Boutons-planètes : glisse verticalement pour régler, ou utilise les flèches du clavier après sélection. Les harmoniques apparaissent avec le son 808 Sub.", "Glisse vers le haut ou le bas pour régler, ou utilise les flèches du clavier."], ["Première automation : le volume master suit une courbe pendant la lecture et dans le WAV. Les points sont donnés en mesure, pourcentage. Le panoramique propre à chaque voix est disponible dans ses traitements.", "Le volume master suit la courbe, à l’écoute et à l’export."], ["Le stockage audio du navigateur est indisponible (navigation privée ou réglage du PC). Sauvegarder le morceau SANS les fichiers audio ? Les références audio de la sauvegarde précédente seraient perdues. OK = sauvegarder sans audio · Annuler = ne rien changer.", "Le navigateur ne peut pas garder l’audio (navigation privée ?). Sauvegarder le morceau sans les fichiers audio ?"], ["ATTENTION : l'archive sera INCOMPLÈTE. Ces fichiers audio sont manquants et ne seront PAS dans le fichier exporté :", "Attention : il manque des fichiers audio, ils ne seront pas dans l’export :"], ["Preset voix enregistré dans le projet.", "Preset voix sauvegardé dans le projet."], ["Preset enregistré dans le projet.", "Preset sauvegardé dans le projet."], ["Enregistrer la courbe", "Sauvegarder la courbe"], ["Sauvegarder le projet dans ce navigateur, pour le rouvrir et continuer plus tard (Ctrl+S). Ce n’est pas un fichier audio.", "Sauvegarder le projet dans le navigateur (Ctrl+S)."], ["Sampler mélodique réglé (écoute et WAV). Attaque, relâchement, source et note racine restent dans Production → Sampler.", "Sampler réglé. Les autres réglages sont dans Production → Sampler."], ["Preset enregistré dans ce navigateur.", "Preset sauvegardé dans ce navigateur."], ["Enregistrées avec le projet (Sauvegarder).", "Sauvegardées avec le projet (Sauvegarder)."], ["Comping, blancs, grille, BPM & tonalité, alignement, assistant voix, ad-libs, transposer, sidechain, loudness, vidéo…", "Comping, alignement, BPM et tonalité, ad-libs, sidechain, loudness, vidéo…"], ["Comping : il faut au moins 2 prises qui se superposent dans le temps (enregistre plusieurs fois le même passage, sur la même piste ou sur des pistes différentes).", "Comping : enregistre au moins 2 prises sur le même passage."], ["Comping, alignement de doublage, assistant voix, ad-libs, transposer, retirer les silences, quantifier l'audio, BPM / tonalité, extraire voix / instru, sidechain, débruiteur, spectrogramme, vidéo du morceau.", "Comping, alignement, ad-libs, transposer, silences, BPM et tonalité, séparation voix / instru, sidechain, vidéo."], ["Coller le passage copié à la tête de lecture (copier : Ctrl + glisser sur une prise dans « Meilleures prises »)", "Coller le passage copié à la tête de lecture."], ["Sélectionne une voix sur la planche.", "Sélectionne une voix sur la Playlist."], ["Automation : le réglage change tout seul pendant le morceau (lecture ET export). Clic = point · glisser = déplacer (Maj = sans grille) · double-clic ou clic droit = supprimer · molette = zoom.", "Le réglage change tout seul pendant le morceau. Clic : point · glisser : déplacer · clic droit : supprimer."]]);
+  const fix = n => { const v = n.nodeValue; if (!v || v.length < 6) return; const t = v.trim(); const r = M.get(t); if (r) n.nodeValue = v.replace(t, r); };
+  const fixEl = el => { if (el.title && M.has(el.title.trim())) el.title = M.get(el.title.trim()); };
+  function scan(root) { if (!root) return; if (root.nodeType === 3) return fix(root); if (root.nodeType !== 1) return; if (/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(root.tagName)) return; fixEl(root);
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT); let n; while ((n = w.nextNode())) { if (n.nodeType === 3) fix(n); else fixEl(n); } }
+  scan(document.body);
+  new MutationObserver(ms => { for (const m of ms) { if (m.type === 'characterData') fix(m.target); else if (m.type === 'attributes') fixEl(m.target); else m.addedNodes.forEach(scan); } }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['title'] });
+})();
+
+/* le bouton Écrire : texte clair (sans émoji) */
+(function () { __j22Every(() => { const b = document.querySelector('#jx .pr-top .j143w'); if (!b) return; const t = b.classList.contains('on') ? '✎  Écrire : ON' : '✎  Écrire'; if (b.textContent !== t) b.textContent = t; }, 250); })();
+
+/* après un clic sur un bouton du Piano Roll (Écrire, Oct, Quantifier…), les touches du PC repartent tout de suite vers le piano
+   (avant, il fallait recliquer ailleurs : le bouton gardait le clavier) */
+(function () { document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#jx .pr-top button, #j22Pr button, #j158 button'); if (b) setTimeout(() => { try { b.blur(); } catch (x) {} }, 0); }, true); })();
 </script>
 </body></html>
 <style id="jack22Workspace93Styles">
