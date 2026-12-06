@@ -5191,25 +5191,20 @@ html body #jx#jx#jx .jx-rt .mm-ms>.mm-s.mst>div[style]{display:none!important}
 html body #jx#jx#jx .jx-rt .mm-ms>.mm-s.mst .tg{display:none!important}
 html body #jx#jx#jx .jx-rt .mm-ms>.mm-s.mst .db{display:block!important;grid-area:d;font-size:11px!important;height:auto!important;line-height:1!important;background:none!important;text-align:right}
 
-/* === Touches « allumées » : M / S / C / FX de la console et Écrire du Piano Roll === */
-html body #jx#jx#jx#jx .cs .bt button{transition:background .12s,box-shadow .12s,color .12s}
-html body #jx#jx#jx#jx .cs .bt button.m{color:#F5A524!important}
-html body #jx#jx#jx#jx .cs .bt button.s{color:#FFD43B!important}
-html body #jx#jx#jx#jx .cs .bt button.c{color:#B39DFF!important}
-html body #jx#jx#jx#jx .cs .bt button.b{color:#3DDC97!important}
-html body #jx#jx#jx#jx .cs .bt button.m.on{background:#F5A524!important;color:#1A1000!important;box-shadow:0 0 10px rgba(245,165,36,.65),inset 0 1px 0 rgba(255,255,255,.35)!important}
-html body #jx#jx#jx#jx .cs .bt button.s.on{background:#FFD43B!important;color:#1A1500!important;box-shadow:0 0 10px rgba(255,212,59,.6),inset 0 1px 0 rgba(255,255,255,.4)!important}
-html body #jx#jx#jx#jx .cs .bt button.c.on{background:#A78BFA!important;color:#120A2A!important;box-shadow:0 0 10px rgba(167,139,250,.6),inset 0 1px 0 rgba(255,255,255,.35)!important}
-html body #jx#jx#jx#jx .cs .bt button.b.on{background:#22C55E!important;color:#04140A!important;box-shadow:0 0 10px rgba(34,197,94,.6),inset 0 1px 0 rgba(255,255,255,.35)!important}
-/* piste coupée : la tranche s'assombrit un peu */
+/* === Touches de la console : toujours visibles, gris éteint ; allumé = vert (actif) / rouge (coupé) === */
+html.j22pgMix body #jx#jx#jx#jx .cs .bt button.c,html.j22pgMix body #jx#jx#jx#jx .cs .bt button.b{display:inline-flex!important}
+html body #jx#jx#jx#jx .cs .bt{display:flex!important;gap:4px!important;justify-content:center!important;flex-wrap:nowrap!important}
+html body #jx#jx#jx#jx .cs .bt button{width:28px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0!important;background:#1D2229!important;color:#8B93A0!important;box-shadow:none!important;transition:background .12s,box-shadow .12s,color .12s}
+html body #jx#jx#jx#jx .cs .bt button:hover{color:#ECEEF1!important;background:#252B34!important}
+html body #jx#jx#jx#jx .cs .bt button.m.on{background:#E5484D!important;color:#fff!important;box-shadow:0 0 9px rgba(229,72,77,.55),inset 0 1px 0 rgba(255,255,255,.25)!important}
+html body #jx#jx#jx#jx .cs .bt button.s.on,html body #jx#jx#jx#jx .cs .bt button.c.on,html body #jx#jx#jx#jx .cs .bt button.b.on{background:#22C55E!important;color:#04140A!important;box-shadow:0 0 9px rgba(34,197,94,.5),inset 0 1px 0 rgba(255,255,255,.3)!important}
 html body #jx#jx#jx#jx .cs:has(.bt button.m.on) .fz,html body #jx#jx#jx#jx .cs:has(.bt button.m.on) .ins{opacity:.55}
-
 /* Écrire : éteint = vert sombre, allumé = vert qui s'éclaire avec un voyant */
-html body #jx#jx#jx#jx .pr-top .j143w{background:#0F2A1D!important;color:#5FBF8E!important;box-shadow:inset 0 0 0 1.5px #1E5A3C!important;display:inline-flex!important;align-items:center!important;gap:8px!important}
-html body #jx#jx#jx#jx .pr-top .j143w::before{content:"";width:8px;height:8px;border-radius:50%;background:#1E5A3C;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4);flex:none}
-html body #jx#jx#jx#jx .pr-top .j143w:hover{background:#133524!important}
-html body #jx#jx#jx#jx .pr-top .j143w.on{background:linear-gradient(180deg,#2FE07A,#16A34A)!important;color:#03140A!important;box-shadow:0 0 16px rgba(34,197,94,.6),inset 0 1px 0 rgba(255,255,255,.4)!important}
-html body #jx#jx#jx#jx .pr-top .j143w.on::before{background:#EFFFF4;box-shadow:0 0 8px #B6FFD2}
+html body #jx#jx#jx#jx#jx .pr-top .j143w{background:#0F2A1D!important;color:#5FBF8E!important;box-shadow:inset 0 0 0 1.5px #1E5A3C!important;display:inline-flex!important;align-items:center!important;gap:8px!important}
+html body #jx#jx#jx#jx#jx .pr-top .j143w::before{content:"";width:8px;height:8px;border-radius:50%;background:#1E5A3C;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4);flex:none}
+html body #jx#jx#jx#jx#jx .pr-top .j143w:hover{background:#133524!important}
+html body #jx#jx#jx#jx#jx .pr-top .j143w.on{background:linear-gradient(180deg,#2FE07A,#16A34A)!important;color:#03140A!important;box-shadow:0 0 16px rgba(34,197,94,.6),inset 0 1px 0 rgba(255,255,255,.4)!important}
+html body #jx#jx#jx#jx#jx .pr-top .j143w.on::before{background:#EFFFF4;box-shadow:0 0 8px #B6FFD2}
 </style>
 <script id="j22Icones">
 /* JACK 22 v10.22 — ICÔNES JACK22 : les émojis et pictos écrits devant les libellés sont affichés comme icônes au trait fin
@@ -5936,14 +5931,14 @@ html body #jx#jx#jx#jx .pr-top .j143w.on::before{background:#EFFFF4;box-shadow:0
 /* Version visible + mise à jour automatique : on voit toujours quelle version tourne, et si une plus récente est en ligne,
    un bandeau propose de recharger (rien n'est perdu : la session est gardée). */
 (function () {
-  const BUILD = '06/12 11h46';
+  const BUILD = '06/12 11h48';
   window.JACK22_BUILD = BUILD;
   __j22Every(() => { const pj = document.querySelector('#jx .jx-logo .jx-word') || document.querySelector('#jx .jx-proj'); if (!pj || pj.querySelector('.j22bd')) return; const s = document.createElement('small'); s.className = 'j22bd'; s.textContent = 'mise à jour du ' + BUILD; s.title = 'Date de cette version de JACK 22'; pj.append(s); }, 1000);
   if (!/^https?:/.test(location.protocol)) return;
   let shown = false;
   async function check() { if (shown || document.hidden) return; try {
     const r = await fetch(location.pathname + '?maj=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const t = await r.text();
-    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '06/12 11h46') return;
+    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '06/12 11h48') return;
     shown = true; const b = document.createElement('div'); b.id = 'j22Maj';
     b.innerHTML = '<span>Nouvelle version de JACK 22 en ligne (' + m[1] + ').</span><button type="button">Recharger</button><button type="button" class="x" title="Plus tard">✕</button>';
     b.querySelector('button').onclick = () => { try { window.Jack22Vision8?.remember?.(); } catch (e) {} location.replace(location.pathname + '?v=' + encodeURIComponent(m[1])); };
