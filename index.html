@@ -5916,14 +5916,14 @@ html body #jx#jx#jx .jx-rt .mm-ms>.mm-s.mst .db{display:block!important;grid-are
 /* Version visible + mise à jour automatique : on voit toujours quelle version tourne, et si une plus récente est en ligne,
    un bandeau propose de recharger (rien n'est perdu : la session est gardée). */
 (function () {
-  const BUILD = '06/12 10h44';
+  const BUILD = '06/12 10h59';
   window.JACK22_BUILD = BUILD;
   __j22Every(() => { const pj = document.querySelector('#jx .jx-logo .jx-word') || document.querySelector('#jx .jx-proj'); if (!pj || pj.querySelector('.j22bd')) return; const s = document.createElement('small'); s.className = 'j22bd'; s.textContent = 'mise à jour du ' + BUILD; s.title = 'Date de cette version de JACK 22'; pj.append(s); }, 1000);
   if (!/^https?:/.test(location.protocol)) return;
   let shown = false;
   async function check() { if (shown || document.hidden) return; try {
     const r = await fetch(location.pathname + '?maj=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const t = await r.text();
-    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '06/12 10h44') return;
+    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '06/12 10h59') return;
     shown = true; const b = document.createElement('div'); b.id = 'j22Maj';
     b.innerHTML = '<span>Nouvelle version de JACK 22 en ligne (' + m[1] + ').</span><button type="button">Recharger</button><button type="button" class="x" title="Plus tard">✕</button>';
     b.querySelector('button').onclick = () => { try { window.Jack22Vision8?.remember?.(); } catch (e) {} location.replace(location.pathname + '?v=' + encodeURIComponent(m[1])); };
@@ -6128,7 +6128,7 @@ html body #jx#jx#jx .jx-rt .mm-ms>.mm-s.mst .db{display:block!important;grid-are
 /* Pas de bulles qui expliquent ce que tu viens de faire : on ne garde que les messages utiles
    (erreur, impossible, il manque quelque chose, à faire d'abord…). L'aide reste dans le menu Aide. */
 (function () {
-  const KEEP = /impossible|erreur|échec|echec|attention|aucun|introuvable|refus|bloqu|d[’']abord|manque|silencieux|ne peut|n[’']a pas|n[’']est pas|pas encore|fin du pattern|plein|interdit|micro|autoris|annul|perdu|trop (long|court|grand|fort)|max|choisis d|sélectionne d|ouvre d|limite/i;
+  const KEEP = /impossible|erreur|échec|echec|attention|aucun|introuvable|refus|bloqu|d[’']abord|manque|silencieux|ne peut|n[’']a pas|n[’']est pas|pas encore|fin du pattern|plein|interdit|micro|autoris|annul|perdu|trop (long|court|grand|fort)|max|choisis d|sélectionne d|ouvre d|limite|vide/i;
   const isToast = e => e && e.nodeType === 1 && (/toast/i.test(e.id || '') || /(^|\s)[\w-]*toast[\w-]*(\s|$)/i.test(typeof e.className === 'string' ? e.className : ''));
   function check(e) { if (!isToast(e)) return; const t = (e.textContent || '').trim(); const keep = !t || KEEP.test(t); e.classList.toggle('j22quiet', !keep); }
   new MutationObserver(ms => { for (const m of ms) { let n = m.target; if (n.nodeType === 3) n = n.parentElement; for (let x = n, i = 0; x && i < 4; x = x.parentElement, i++) if (isToast(x)) { check(x); break; } m.addedNodes.forEach(a => { if (a.nodeType === 1) { check(a); a.querySelectorAll && a.querySelectorAll('[id*=oast],[class*=oast]').forEach(check); } }); } })
@@ -15952,7 +15952,7 @@ html.jxOn #jx{display:grid}html.jxOn,html.jxOn body{overflow:hidden!important}
   const isOpen = () => { try { return localStorage.getItem('jack22.jx.dockopen.' + space) === '1'; } catch (e) { return false; } };
   const setOpen = on => { keep('jack22.jx.dockopen.' + space, on ? '1' : '0'); place(); };
   function buildWin(id) { const d = defs.get(id), w = secs.get(id); if (!d || !w || w._built || !d.build) return; w.replaceChildren(); w._built = true; try { d.build(w); } catch (e) { console.error('JX', id, e); } }
-  function register(id, def) { defs.set(id, def); if (visible(id)) { buildWin(id); if (def.show) try { def.show(); } catch (e) {} } }
+  function register(id, def) { const old = defs.get(id); defs.set(id, def); if (old && old !== def) { const w0 = secs.get(id); if (w0) w0._built = false; } if (visible(id)) { buildWin(id); if (def.show) try { def.show(); } catch (e) {} } }
   function panel(name, def) { panels.set(name, def); const box = root && root.querySelector('[data-panel="' + name + '"]'); if (box && def.build) { box.replaceChildren(); try { def.build(box); } catch (e) { console.error('JX panel', name, e); } } }
   const visible = id => centre() === id || (dockList().includes(id) && dockCur() === id && isOpen());
   function place() {
