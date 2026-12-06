@@ -5916,14 +5916,14 @@ html body #jx#jx#jx .jx-rt .mm-ms>.mm-s.mst .db{display:block!important;grid-are
 /* Version visible + mise à jour automatique : on voit toujours quelle version tourne, et si une plus récente est en ligne,
    un bandeau propose de recharger (rien n'est perdu : la session est gardée). */
 (function () {
-  const BUILD = '06/12 00h30';
+  const BUILD = '06/12 10h44';
   window.JACK22_BUILD = BUILD;
   __j22Every(() => { const pj = document.querySelector('#jx .jx-logo .jx-word') || document.querySelector('#jx .jx-proj'); if (!pj || pj.querySelector('.j22bd')) return; const s = document.createElement('small'); s.className = 'j22bd'; s.textContent = 'mise à jour du ' + BUILD; s.title = 'Date de cette version de JACK 22'; pj.append(s); }, 1000);
   if (!/^https?:/.test(location.protocol)) return;
   let shown = false;
   async function check() { if (shown || document.hidden) return; try {
     const r = await fetch(location.pathname + '?maj=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const t = await r.text();
-    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '06/12 00h30') return;
+    const m = t.match(/const BUILD = '([^']+)'/); if (!m || m[1] === BUILD || m[1] === '06/12 10h44') return;
     shown = true; const b = document.createElement('div'); b.id = 'j22Maj';
     b.innerHTML = '<span>Nouvelle version de JACK 22 en ligne (' + m[1] + ').</span><button type="button">Recharger</button><button type="button" class="x" title="Plus tard">✕</button>';
     b.querySelector('button').onclick = () => { try { window.Jack22Vision8?.remember?.(); } catch (e) {} location.replace(location.pathname + '?v=' + encodeURIComponent(m[1])); };
@@ -6137,6 +6137,20 @@ html body #jx#jx#jx .jx-rt .mm-ms>.mm-s.mst .db{display:block!important;grid-are
 
 /* Mixer : repère les faders courts pour alléger leur échelle */
 (function () { __j22Every(() => { document.querySelectorAll('#jx .cs .fz').forEach(f => f.classList.toggle('j22short', f.getBoundingClientRect().height < 170)); }, 500); })();
+
+/* Mixer : changer un effet pendant la lecture ne fait plus repartir le morceau du début.
+   La lecture est relancée exactement là où elle en était (le changement s'entend tout de suite). */
+(function () {
+  let t = 0;
+  const go = () => { try {
+    if (state !== 'playing') return; if (window.Jack22Voice && Jack22Voice.state.active) return;
+    const now = audio.currentTime; const nx = queue.find(q => q.time > now); const abs = nx ? nx.abs : absStep;
+    start(abs);
+  } catch (e) { try { $('stop').click(); setTimeout(() => $('play').click(), 30); } catch (x) {} } };
+  const install = () => { if (typeof window.__j22LiveRestart !== 'function' || window.__j22LiveRestart.__keep) return;
+    const f = function () { clearTimeout(t); t = setTimeout(go, 200); }; f.__keep = true; window.__j22LiveRestart = f; };
+  install(); __j22Every(install, 1000);
+})();
 </script>
 </body></html>
 <style id="jack22Workspace93Styles">
